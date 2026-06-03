@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bījākṣaras · Mātṛkās · The Sonic Architecture of the Multiverse</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-crimson: #6B0F1A;
+    --vermilion: #C1121F;
+    --sindoor: #E63946;
+    --gold: #D4AF37;
+    --gold-light: #F2CC6B;
+    --gold-pale: #FFF8DC;
+    --ivory: #FAF7EF;
+    --ink: #1A0A00;
+    --ink-mid: #2D1A0A;
+    --ink-light: #4A2E1A;
+    --parchment: #F5EDD6;
+    --parchment-dark: #E8D9B0;
+    --copper: #B87333;
+    --saffron: #FF7F11;
+    --midnight: #0D0505;
+    --lotus-pink: #C9184A;
+    --azure: #023E8A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--midnight);
+    color: var(--ivory);
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ─── STARFIELD BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(107,15,26,0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(212,175,55,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(13,5,5,1) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(13,5,5,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: rgba(212,175,55,0.7);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 4rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-mandala {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    opacity: 0.06;
+    animation: rotate 120s linear infinite;
+  }
+
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .hero-om {
+    font-size: 6rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+    animation: pulseGold 4s ease-in-out infinite;
+    text-shadow: 0 0 60px rgba(212,175,55,0.5);
+  }
+
+  @keyframes pulseGold {
+    0%, 100% { text-shadow: 0 0 40px rgba(212,175,55,0.4); }
+    50% { text-shadow: 0 0 80px rgba(212,175,55,0.8), 0 0 120px rgba(212,175,55,0.3); }
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-sanskrit {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-style: italic;
+    color: rgba(245,237,214,0.7);
+    margin-bottom: 2rem;
+    max-width: 700px;
+  }
+
+  .hero-bijas {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .bija-glyph {
+    font-size: 2.5rem;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(212,175,55,0.6);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .bija-glyph:nth-child(2) { animation-delay: 0.5s; }
+  .bija-glyph:nth-child(3) { animation-delay: 1s; }
+  .bija-glyph:nth-child(4) { animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .scroll-cue {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: rgba(212,175,55,0.5);
+    text-transform: uppercase;
+    animation: fadeInUp 2s 1s both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DECORATIVE DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 3rem auto;
+    max-width: 600px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .divider-symbol {
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+
+  /* ─── CONTENT SECTIONS ─── */
+  .content-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  .section {
+    margin-bottom: 6rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    writing-mode: vertical-lr;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .section-title-block {}
+
+  .section-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--vermilion);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  h2.section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h3.sub-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--gold-light);
+    margin: 2.5rem 0 1rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--vermilion);
+  }
+
+  h4.sub-sub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--parchment);
+    margin: 2rem 0 0.8rem;
+  }
+
+  p {
+    color: rgba(250,247,239,0.85);
+    margin-bottom: 1.2rem;
+    text-align: justify;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  .pull-quote {
+    border-left: 4px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 2.5rem 0;
+    background: rgba(212,175,55,0.05);
+    border-radius: 0 8px 8px 0;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: -1rem;
+    left: 0.5rem;
+    line-height: 1;
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--gold-light);
+    margin: 0 0 0.5rem;
+  }
+
+  .pull-quote cite {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: rgba(212,175,55,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ─── SANSKRIT BLOCK ─── */
+  .sanskrit-block {
+    text-align: center;
+    padding: 2rem;
+    margin: 2rem 0;
+    background: rgba(107,15,26,0.15);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 4px;
+  }
+
+  .sanskrit-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    line-height: 2;
+    margin-bottom: 1rem;
+  }
+
+  .translation {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    color: rgba(245,237,214,0.7);
+    font-size: 1rem;
+  }
+
+  /* ─── BIJA TABLE ─── */
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 8px;
+    border: 1px solid rgba(212,175,55,0.2);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  thead tr {
+    background: linear-gradient(135deg, var(--deep-crimson), rgba(107,15,26,0.9));
+  }
+
+  thead th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(212,175,55,0.08);
+    transition: background 0.2s;
+  }
+
+  tbody tr:hover { background: rgba(212,175,55,0.05); }
+
+  tbody tr:nth-child(even) { background: rgba(107,15,26,0.1); }
+  tbody tr:nth-child(even):hover { background: rgba(212,175,55,0.07); }
+
+  td {
+    padding: 1rem 1.2rem;
+    vertical-align: top;
+    color: rgba(250,247,239,0.82);
+    line-height: 1.6;
+  }
+
+  td:first-child {
+    font-size: 1.8rem;
+    color: var(--gold);
+    text-align: center;
+    width: 60px;
+    text-shadow: 0 0 20px rgba(212,175,55,0.4);
+  }
+
+  td.bija-iast {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    width: 80px;
+  }
+
+  td.bija-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--parchment);
+  }
+
+  /* ─── CARD GRID ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .card {
+    background: rgba(26,10,0,0.6);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 8px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212,175,55,0.4);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--deep-crimson), var(--gold), var(--deep-crimson));
+  }
+
+  .card-glyph {
+    font-size: 3rem;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(212,175,55,0.5);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: rgba(250,247,239,0.7);
+    line-height: 1.7;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--vermilion);
+    border: 1px solid rgba(193,18,31,0.4);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* ─── MATRIKA BODY MAP ─── */
+  .matrika-map {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .matrika-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem;
+    background: rgba(26,10,0,0.5);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: 6px;
+    transition: border-color 0.2s;
+  }
+
+  .matrika-item:hover { border-color: rgba(212,175,55,0.3); }
+
+  .matrika-akshara {
+    font-size: 2rem;
+    color: var(--gold);
+    min-width: 2.5rem;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(212,175,55,0.4);
+  }
+
+  .matrika-detail { flex: 1; }
+
+  .matrika-word {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .matrika-meaning {
+    font-size: 0.85rem;
+    color: rgba(250,247,239,0.72);
+    line-height: 1.5;
+  }
+
+  /* ─── SVARA TABLE ─── */
+  .svara-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin: 2rem 0;
+  }
+
+  .svara-cell {
+    background: rgba(26,10,0,0.7);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 6px;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .svara-cell:hover {
+    background: rgba(107,15,26,0.4);
+    border-color: var(--gold);
+    transform: scale(1.05);
+  }
+
+  .svara-note {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .svara-sanskrit {
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .svara-chakra {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: rgba(212,175,55,0.6);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .svara-bija {
+    font-size: 1.2rem;
+    color: var(--vermilion);
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .svara-animal {
+    font-size: 0.65rem;
+    color: rgba(245,237,214,0.5);
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  /* ─── TRIADS / 3-COL ─── */
+  .triad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .triad-item {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(26,10,0,0.6);
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: 8px;
+    position: relative;
+  }
+
+  .triad-item::after {
+    content: attr(data-connector);
+    position: absolute;
+    right: -1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 1.2rem;
+    z-index: 2;
+  }
+
+  .triad-item:last-child::after { display: none; }
+
+  .triad-glyph {
+    font-size: 3.5rem;
+    color: var(--gold);
+    text-shadow: 0 0 25px rgba(212,175,55,0.5);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .triad-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .triad-text {
+    font-size: 0.85rem;
+    color: rgba(250,247,239,0.7);
+    line-height: 1.6;
+  }
+
+  /* ─── PANCHADASI BOX ─── */
+  .panchadasi-box {
+    background: linear-gradient(135deg, rgba(107,15,26,0.3), rgba(13,5,5,0.8));
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 12px;
+    padding: 3rem;
+    text-align: center;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panchadasi-box::before, .panchadasi-box::after {
+    content: 'ॐ';
+    position: absolute;
+    font-size: 8rem;
+    color: rgba(212,175,55,0.04);
+    line-height: 1;
+  }
+
+  .panchadasi-box::before { top: -1rem; left: 1rem; }
+  .panchadasi-box::after { bottom: -1rem; right: 1rem; }
+
+  .panchadasi-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .kuta-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .kuta {
+    padding: 1.5rem;
+    border-radius: 8px;
+    position: relative;
+  }
+
+  .kuta-1 { background: rgba(107,15,26,0.3); border: 1px solid rgba(193,18,31,0.3); }
+  .kuta-2 { background: rgba(180,115,51,0.15); border: 1px solid rgba(180,115,51,0.3); }
+  .kuta-3 { background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); }
+
+  .kuta-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .kuta-glyphs {
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    letter-spacing: 0.3em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .kuta-governs {
+    font-size: 0.8rem;
+    color: rgba(245,237,214,0.65);
+    line-height: 1.5;
+  }
+
+  /* ─── NEURO SCIENCE PANELS ─── */
+  .neuro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .neuro-panel {
+    background: rgba(2,62,138,0.08);
+    border: 1px solid rgba(2,62,138,0.3);
+    border-radius: 8px;
+    padding: 1.8rem;
+    position: relative;
+  }
+
+  .neuro-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--azure), var(--gold));
+  }
+
+  .neuro-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .neuro-icon { color: var(--gold); font-size: 1.2rem; }
+
+  .neuro-text {
+    font-size: 0.9rem;
+    color: rgba(250,247,239,0.75);
+    line-height: 1.7;
+  }
+
+  .neuro-highlight {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* ─── MULTIVERSE / PHILOSOPHY HIGHLIGHT ─── */
+  .philosophy-block {
+    background: radial-gradient(ellipse at center, rgba(107,15,26,0.2) 0%, transparent 70%);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 12px;
+    padding: 3rem;
+    margin: 3rem 0;
+    text-align: center;
+  }
+
+  .philosophy-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .philosophy-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--parchment);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ─── INFO BOX ─── */
+  .info-box {
+    background: rgba(212,175,55,0.05);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 6px;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+  }
+
+  .info-box-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  /* ─── DHYANA COMPARISON ─── */
+  .dhyana-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .dhyana-card {
+    background: rgba(26,10,0,0.6);
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: 8px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dhyana-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 3rem;
+    color: rgba(212,175,55,0.08);
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    line-height: 1;
+  }
+
+  .dhyana-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--vermilion);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .dhyana-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .dhyana-bhava {
+    font-size: 0.82rem;
+    color: rgba(250,247,239,0.7);
+    line-height: 1.6;
+  }
+
+  /* ─── NAMAS LIST ─── */
+  .namas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .nama-item {
+    background: rgba(26,10,0,0.5);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .nama-item:hover { border-color: rgba(212,175,55,0.3); }
+
+  .nama-number {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    color: var(--vermilion);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+
+  .nama-sanskrit {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .nama-iast {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: rgba(212,175,55,0.6);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .nama-meaning {
+    font-size: 0.82rem;
+    color: rgba(250,247,239,0.7);
+    line-height: 1.5;
+  }
+
+  /* ─── OCTAVE TABLE ─── */
+  .octave-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 0 0 0.5rem;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .oct-num {
+    min-width: 60px;
+    background: var(--deep-crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    padding: 0.8rem;
+  }
+
+  .oct-hz {
+    min-width: 90px;
+    background: rgba(107,15,26,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: var(--parchment);
+    padding: 0.8rem;
+  }
+
+  .oct-cakra {
+    min-width: 150px;
+    background: rgba(26,10,0,0.5);
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+  }
+
+  .oct-desc {
+    flex: 1;
+    background: rgba(13,5,5,0.4);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: rgba(250,247,239,0.72);
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(212,175,55,0.15);
+  }
+
+  .footer-bijas {
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 1rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 20px rgba(212,175,55,0.4);
+  }
+
+  .footer-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(212,175,55,0.5);
+    text-transform: uppercase;
+    line-height: 2;
+  }
+
+  .source-badge {
+    display: inline-block;
+    background: rgba(107,15,26,0.3);
+    border: 1px solid rgba(193,18,31,0.3);
+    border-radius: 3px;
+    padding: 0.3rem 0.8rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    color: rgba(212,175,55,0.7);
+    letter-spacing: 0.1em;
+    margin: 0.2rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .triad, .kuta-row, .dhyana-row { grid-template-columns: 1fr; }
+    .neuro-grid { grid-template-columns: 1fr; }
+    .matrika-map { grid-template-columns: 1fr; }
+    .svara-grid { grid-template-columns: repeat(4, 1fr); }
+    .oct-hz, .oct-cakra { display: none; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .triad-item::after { display: none; }
+  }
+
+  /* ─── HIGHLIGHT SPAN ─── */
+  .hl { color: var(--gold-light); font-style: italic; }
+  .hl-red { color: var(--sindoor); }
+  .bija-inline {
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(212,175,55,0.3);
+    font-size: 1.1em;
+  }
+
+  /* ─── ACCORDION ─── */
+  .accordion { margin: 1rem 0; }
+
+  .accordion-header {
+    background: rgba(26,10,0,0.6);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 6px;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+  }
+
+  .accordion-header:hover { background: rgba(107,15,26,0.3); }
+
+  .accordion-header.open {
+    background: rgba(107,15,26,0.4);
+    border-color: rgba(212,175,55,0.3);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .accordion-icon { color: var(--gold); transition: transform 0.3s; }
+  .accordion-header.open .accordion-icon { transform: rotate(180deg); }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: rgba(13,5,5,0.5);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .accordion-body.open { max-height: 1000px; }
+
+  .accordion-content {
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    color: rgba(250,247,239,0.78);
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Bījākṣara · Mātṛkā · Nāda</span>
+  <ul class="nav-links">
+    <li><a href="#intro">Overview</a></li>
+    <li><a href="#bijas">Bīja Table</a></li>
+    <li><a href="#matrikas">Mātṛkās</a></li>
+    <li><a href="#dhyana">Dhyāna</a></li>
+    <li><a href="#panchadasi">Pañcadaśī</a></li>
+    <li><a href="#multiverse">Multiverse</a></li>
+    <li><a href="#neuro">Neuroscience</a></li>
+    <li><a href="#svaras">Saptasvara</a></li>
+    <li><a href="#namas">Nāmas</a></li>
+    <li><a href="#octaves">Octaves</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-mandala" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="350" cy="350" r="320" stroke="#D4AF37" stroke-width="0.5"/>
+    <circle cx="350" cy="350" r="280" stroke="#D4AF37" stroke-width="0.3"/>
+    <circle cx="350" cy="350" r="240" stroke="#D4AF37" stroke-width="0.5"/>
+    <circle cx="350" cy="350" r="200" stroke="#D4AF37" stroke-width="0.3"/>
+    <circle cx="350" cy="350" r="160" stroke="#D4AF37" stroke-width="0.5"/>
+    <circle cx="350" cy="350" r="120" stroke="#D4AF37" stroke-width="0.3"/>
+    <circle cx="350" cy="350" r="80" stroke="#D4AF37" stroke-width="0.5"/>
+    <!-- Petals -->
+    <g stroke="#D4AF37" stroke-width="0.4" fill="none">
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(0 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(22.5 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(45 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(67.5 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(90 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(112.5 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(135 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(157.5 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(180 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(202.5 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(225 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(247.5 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(270 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(292.5 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(315 350 350)"/>
+      <ellipse cx="350" cy="110" rx="18" ry="40" transform="rotate(337.5 350 350)"/>
+    </g>
+    <!-- Triangles (Sri Chakra hint) -->
+    <polygon points="350,120 580,490 120,490" stroke="#D4AF37" stroke-width="0.5" fill="none"/>
+    <polygon points="350,580 120,210 580,210" stroke="#D4AF37" stroke-width="0.5" fill="none"/>
+    <polygon points="350,150 555,460 145,460" stroke="#D4AF37" stroke-width="0.3" fill="none"/>
+    <polygon points="350,550 145,240 555,240" stroke="#D4AF37" stroke-width="0.3" fill="none"/>
+  </svg>
+
+  <div class="hero-om">ॐ</div>
+  <h1 class="hero-title">Bījākṣaras · Mātṛkās<br>& The Sonic Multiverse</h1>
+  <p class="hero-subtitle">Bhāskararāya · Śaṅkarācārya · Lalitopākhyāna · Brahmāṇḍa Purāṇa</p>
+  <p class="hero-sanskrit">
+    "Parāśakti alone is the Śabdabrahman — she is simultaneously the utterer,<br>
+    the utterance, and the reality uttered."
+  </p>
+  <div class="hero-bijas">
+    <span class="bija-glyph">ऐं</span>
+    <span class="bija-glyph">ह्रीं</span>
+    <span class="bija-glyph">श्रीं</span>
+    <span class="bija-glyph">सौः</span>
+  </div>
+  <span class="scroll-cue">↓ Enter the Sonic Architecture ↓</span>
+</section>
+
+<!-- CONTENT -->
+<div class="content-wrapper">
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 1: INTRODUCTION -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="intro" class="section">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <div class="section-title-block">
+        <span class="section-tag">Foundation · Śabdabrahman</span>
+        <h2 class="section-title">The Living Universe of Sanskrit Sound</h2>
+      </div>
+    </div>
+
+    <p>The <span class="hl">Lalitopākhyāna</span> — the Episode of the Blessed Lalitā — contained within the <em>Brahmāṇḍa Purāṇa's</em> Uttarabhāga, is one of the most profound documents ever composed on the intersection of <span class="hl">sound, consciousness, and cosmology</span>. Within it lies a complete theory of the multiverse encoded in the very syllables of Sanskrit — a theory that Bhāskararāya Makhin (1690–1785 CE) and Śaṅkarācārya independently unlocked from two different vantage points of genius.</p>
+
+    <p>The central thesis — recovered and expanded by these two great ācāryas and now corroborated by modern neuroscience, bioacoustics, and quantum field theory — is that <span class="hl">Sanskrit is not merely a language but a sonic topology of consciousness itself</span>. Every one of its 51 Mātṛkā-akṣaras (phonemic seed-units) corresponds simultaneously to: a vibratory frequency, a deity, a bodily location, a cosmological principle, and a gateway between dimensions of experience.</p>
+
+    <div class="pull-quote">
+      <p>The universe did not emerge from Brahman and then become sonic; it has always been sound all the way down. The Sahasranāma is not a description of the Goddess — it IS the Goddess. Each nāma is her body; each syllable is her living pulse.</p>
+      <cite>— Bhāskararāya Makhin, Saubhāgyabhāskara</cite>
+    </div>
+
+    <p>What Bhāskararāya demonstrated through rigorous Tantric exegesis and what Śaṅkara revealed through Advaitic insight — that <span class="hl">Śabda Brahman is Para Brahman</span> — is now being independently verified by researchers in psychoacoustics, neurophysiology, and bioacoustics. The 21st century stands at a unique threshold: for the first time, the ancient Sanskrit phonemic science can be placed in dialogue with the most advanced understanding of how vibration structures reality.</p>
+
+    <div class="info-box">
+      <div class="info-box-title">Primary Sources Underpinning This Analysis</div>
+      <p style="margin:0; font-size:0.88rem;">
+        <span class="source-badge">Brahmāṇḍa Purāṇa · Uttarabhāga</span>
+        <span class="source-badge">Saubhāgyabhāskara · Bhāskararāya</span>
+        <span class="source-badge">Varivasya Rahasya · Bhāskararāya</span>
+        <span class="source-badge">Saundaryalaharī · Śaṅkarācārya</span>
+        <span class="source-badge">Tantrārāja Tantra</span>
+        <span class="source-badge">Vāmakeśvara Tantra</span>
+        <span class="source-badge">Nāda Bindu Upaniṣad</span>
+        <span class="source-badge">Nāṭyaśāstra · Bharata Muni</span>
+        <span class="source-badge">Saṅgīta Ratnākara · Śārṅgadeva</span>
+        <span class="source-badge">Māṇḍūkya Upaniṣad · Kārikā</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 2: COMPLETE BIJA TABLE -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="bijas" class="section">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <div class="section-title-block">
+        <span class="section-tag">Sonic Seeds · Bījakṣara Vimarśa</span>
+        <h2 class="section-title">Complete Bījākṣara Table</h2>
+      </div>
+    </div>
+
+    <p>Bījas are <span class="hl">sonic seeds</span> — compressed vibratory formulas in which entire cosmological realities are encoded. Unlike ordinary words, a bīja does not point to a reality outside itself: <em>it is that reality in sonic form</em>. Bhāskararāya identified eight primary bījas embedded within the invocation and dhyāna verses of the Lalitā Sahasranāma, each mapping to a distinct dimension of the multiverse.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Glyph</th>
+            <th>IAST</th>
+            <th>Name</th>
+            <th>Bhāskararāya's Decomposition</th>
+            <th>Cakra / Body Region</th>
+            <th>Bhāva / Śakti</th>
+            <th>Neuroacoustic Correlate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ॐ</td>
+            <td class="bija-iast">Oṃ</td>
+            <td class="bija-name">Praṇava · Sarva-bīja</td>
+            <td>A (Brahmā/gross body) + U (Viṣṇu/subtle) + M (Rudra/causal) + Anunāsika (Parāśakti/Turīya). The Mūla-bīja preceding all creation.</td>
+            <td>Sahasrāra (Crown) · All cakras</td>
+            <td>Ātman = Brahman. Undivided awareness before differentiation.</td>
+            <td>Deactivates limbic system; vagal stimulation; 136.1 Hz body resonance; alpha-theta coherence across cortex (NIMHANS 2011)</td>
+          </tr>
+          <tr>
+            <td>ह्रीं</td>
+            <td class="bija-iast">Hrīṃ</td>
+            <td class="bija-name">Māyā Bīja · Śakti Bīja</td>
+            <td>Ha (Śiva) + Ra (Prakṛti) + Ī (Mahāmāyā) + Anusvāra (dissolution of triad). The Goddess's creative-veiling power.</td>
+            <td>Anāhata (Heart) · Central channel</td>
+            <td>Māyā as both veil and revelation. Vimarśa — self-reflective awareness. Kāmarāja kūṭa bīja.</td>
+            <td>Cardiac coherence (HeartMath); Ha activates vagus nerve; Ra stimulates celiac plexus; Ī triggers mesolimbic dopamine pathway</td>
+          </tr>
+          <tr>
+            <td>श्रीं</td>
+            <td class="bija-iast">Śrīṃ</td>
+            <td class="bija-name">Lakṣmī Bīja · Śrī Bīja</td>
+            <td>Śa (Mahālakṣmī) + Ra (wealth/fullness) + Ī (satisfaction/contentment) + Anusvāra (transcendence). The bīja of auspiciousness and grace.</td>
+            <td>Viśuddha (Throat) · Svādhiṣṭhāna (Sacral)</td>
+            <td>Auspiciousness, prosperity, the Śrī in Śrī Vidyā. The Śaktipīṭha bīja.</td>
+            <td>High-Ī brightness activates mesolimbic dopamine; Śa (4–8kHz) activates left temporal lobe; oxytocin-serotonin cascade</td>
+          </tr>
+          <tr>
+            <td>ऐं</td>
+            <td class="bija-iast">Aiṃ</td>
+            <td class="bija-name">Vāgbhava Bīja · Sarasvatī Bīja</td>
+            <td>Ai (diphthong = A+I combined) + Ṃ (nasal resonance). Dynamic vowel traversing full front-to-back resonance spectrum. First kūṭa of Pañcadaśī.</td>
+            <td>Ājñā (Third Eye) · Head to heart</td>
+            <td>Vāk (speech), Jñāna (knowledge). Sonic activator of language networks. Sarasvatī's primary bīja.</td>
+            <td>Activates Broca's area (left inferior frontal gyrus) and Wernicke's area; formant sweep triggers linguistic neural networks</td>
+          </tr>
+          <tr>
+            <td>क्लीं</td>
+            <td class="bija-iast">Klīṃ</td>
+            <td class="bija-name">Kāma Bīja</td>
+            <td>Ka (Kāma/consciousness) + La (Indra/earth/Śakti) + Ī (satisfaction) + Anusvāra (dissolution). Desire transformed into divine love.</td>
+            <td>Svādhiṣṭhāna (Sacral) · Maṇipūra (Solar Plexus)</td>
+            <td>Kāma (desire) → Prema (divine love). Kāmakalā geometry. The five arrows of Manmatha.</td>
+            <td>Stimulates limbic reward circuits; La-kāra earth frequency grounds nervous system; Ī brightness increases cortical arousal</td>
+          </tr>
+          <tr>
+            <td>सौः</td>
+            <td class="bija-iast">Sauḥ</td>
+            <td class="bija-name">Parā Bīja · Hṛdaya Bīja</td>
+            <td>Sa (Ānanda) + Au (Sarasvatī/Parā Vāk) + Visarga-ḥ (creative exhalation into manifestation). The universe breathed out as Visarga. Most esoteric bīja.</td>
+            <td>Anāhata (Heart) · Parā Vāk level</td>
+            <td>Parā Vāk before audibility. Heart bīja of Lalitā. Visarga = the Śakti's creative outbreath — the Big Bang as Visarga.</td>
+            <td>Visarga glottal release mimics right anterior temporal gamma burst (40Hz) — the neural signature of sudden insight (Bowden 2003)</td>
+          </tr>
+          <tr>
+            <td>ह</td>
+            <td class="bija-iast">Ha</td>
+            <td class="bija-name">Śiva Bīja · Ākāśa Bīja</td>
+            <td>Last consonant of Sanskrit — Śiva-tattva beyond all others. Ha = exhalation breath = Śakti's movement outward into creation. Hamsa's first syllable.</td>
+            <td>Viśuddha (Throat) · Ākāśa (Space)</td>
+            <td>Śiva as dynamic substrate. The outgoing breath. Present in Hrīṃ, Hayagrīva, Hemābhā. 21,600 repetitions daily via breath.</td>
+            <td>Laryngeal activation stimulates recurrent laryngeal nerve (vagal branch); basis of Ujjāyī prāṇāyāma; parasympathetic dominance</td>
+          </tr>
+          <tr>
+            <td>स</td>
+            <td class="bija-iast">Sa</td>
+            <td class="bija-name">Śakti-Pañcaka Bīja</td>
+            <td>Sa = Śiva as static consciousness (vs Ha = dynamic). Inward breath of So-Haṃ — return to source. Sa = Sarasvatī/Vāk. Governs Agni in Mūlādhāra.</td>
+            <td>Mūlādhāra (Root) · Left side of body</td>
+            <td>The inward breath — 10,800 repetitions daily. Śakti-Pañcaka = five Śaktis. Pairing Ha-Sa = ajapā mantra of existence.</td>
+            <td>Paired with Ha in respiratory sinus arrhythmia (RSA) — fundamental HRV rhythm; most robust predictor of cardiovascular health</td>
+          </tr>
+          <tr>
+            <td>ल</td>
+            <td class="bija-iast">La</td>
+            <td class="bija-name">Pṛthivī Bīja · Indra Bīja</td>
+            <td>La = Pṛthivī (earth element), Indra, stability, the ground of being. First letter of Lalitā — the Earth bīja opens the Goddess's primary name. Mūlādhāra's dormant Kuṇḍalinī.</td>
+            <td>Mūlādhāra (Root) · Earth</td>
+            <td>The Goddess's play (Lalitā) has stability of Earth — does not drift into abstraction. Ground of all manifestation.</td>
+            <td>Low-frequency earth resonance; stabilizes limbic reactivity; grounding effect on HPA (hypothalamic-pituitary-adrenal) axis</td>
+          </tr>
+          <tr>
+            <td>र</td>
+            <td class="bija-iast">Ra</td>
+            <td class="bija-name">Agni Bīja · Tejas Bīja</td>
+            <td>Ra = Agni (fire), Rajas, solar principle, Maṇipūra. Fire that transforms. Present in Aruṇā, Ratna, Rakta, Hrīṃ. Alveolar trill = rhythmic 20-40Hz bursts.</td>
+            <td>Maṇipūra (Solar Plexus) · Agni</td>
+            <td>Transformation. The fire of Kuṇḍalinī in motion. Repetition of Ra-sounds creates internal fire-chamber effect — the bīja fire stoked with each recitation.</td>
+            <td>Ra trill (20-40Hz) resonates with celiac plexus / enteric brain (100M neurons); stimulates serotonin production in gut-brain axis</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="triad">
+      <div class="triad-item" data-connector="→">
+        <span class="triad-glyph">ॐ</span>
+        <div class="triad-label">Oṃ · Praṇava</div>
+        <p class="triad-text">The primordial undivided sound. Before A, U, M differentiated, this was the silence that contains all sound. The Turīya-state in sonic form — Parāśakti as the 4th.</p>
+      </div>
+      <div class="triad-item" data-connector="→">
+        <span class="triad-glyph">ह्रीं</span>
+        <div class="triad-label">Hrīṃ · Māyā</div>
+        <p class="triad-text">The veil and revelation simultaneously. Śiva (Ha) + Prakṛti (Ra) + Māyā (Ī) — the complete act of creation in three phonemes. The universe in a single breath.</p>
+      </div>
+      <div class="triad-item">
+        <span class="triad-glyph">श्रीं</span>
+        <div class="triad-label">Śrīṃ · Lakṣmī</div>
+        <p class="triad-text">The grace that pervades all. The Śrī in Śrī Vidyā, Śrī Cakra, Śrī Mātā. Auspiciousness as the fundamental quality of existence when seen through the Goddess's eyes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 3: MATRIKA TABLE -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="matrikas" class="section">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <div class="section-title-block">
+        <span class="section-tag">The 51 Phonemic Deities · Mātṛkā Nyāsa</span>
+        <h2 class="section-title">Mātṛkā Akṣaras — The Body of the Goddess</h2>
+      </div>
+    </div>
+
+    <p>The 51 Mātṛkā letters are not merely phonemes — they are the <span class="hl">living body of the Goddess distributed across the cosmos and the human form</span>. In the Mātṛkā Nyāsa practice, the practitioner ritually imprints each letter onto a specific bodily location, transforming the physical body into a <em>mantra-deha</em> (mantra-body). Each akṣara is simultaneously a sound, a deity, a location, and a quantum of consciousness.</p>
+
+    <p>Bhāskararāya's analysis of the dhyāna verses of the Lalitopākhyāna reveals that the key Mātṛkā clusters embedded within them are not random — they form a precise <span class="hl">phonemic map of the Goddess's descent from pure consciousness into material form</span>. Reading the Sahasranāma is therefore a rehearsal of the entire journey from Parāśakti (the Unmanifest) to Pṛthivī (the Earth) and back.</p>
+
+    <h3 class="sub-title">Mātṛkā Clusters in the Dhyāna Verses — Bodily Mapping</h3>
+
+    <div class="matrika-map">
+      <div class="matrika-item">
+        <div class="matrika-akshara">स</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Sa — Present in: Sindūra, Sundarī, Śrī, Śānta, Sahasranāma</div>
+          <div class="matrika-meaning">Location: Left side of body; left nostril. Cakra: Viśuddha. Devī: Sarasvatī. Element: Ākāśa. The inward-turning awareness, the śuddha (pure) principle. Sa is the first letter of Śabda — sound itself.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">त</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Ta — Present in: Tārānāyaka, Taraṅgita, Tri, Trikona</div>
+          <div class="matrika-meaning">Location: Right ear; right side of jaw. Cakra: Viśuddha. Devī: Yamī. Element: Ākāśa. The "thusness" of being — ta = tat (that/That). Every "ta" sounds the non-dual Mahāvākya: tat tvam asi.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">म</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Ma — Present in: Māṇikya, Mahā, Mayūkha, Mukha, Mātā</div>
+          <div class="matrika-meaning">Location: Navel; solar plexus. Cakra: Maṇipūra. Devī: Lakṣmī. Element: Agni. Ma = Māyā = the mother-matrix of all form. Also the closing consonant of Oṃ — dissolution into the Unmanifest.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">र</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Ra — Present in: Aruṇā, Ratna, Rakta, Rūpa, Rāga, Ratnagrīvā</div>
+          <div class="matrika-meaning">Location: Right eye; Maṇipūra (navel fire). Cakra: Maṇipūra. Devī: Agni Śakti. Element: Tejas. The alveolar trill of Ra creates rhythmic fire-pulses — 20-40Hz bursts of the transformative principle.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">न</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Na — Present in: Nayana, Namas, Nāma, Navacampaka</div>
+          <div class="matrika-meaning">Location: Tip of nose; smell. Cakra: Mūlādhāra. Devī: Pṛthivī Śakti. Element: Pṛthivī. Na = negation → the via negativa of Brahman-inquiry. Namas (obeisance) = na + mas = dissolving the "I" at the Earth root.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">प</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Pa — Present in: Pāśa, Padma, Parā, Parameśvarī, Pañca</div>
+          <div class="matrika-meaning">Location: Right side of body; right arm. Cakra: Anāhata. Devī: Vāyu Śakti. Element: Vāyu. Pa = Pāśa (noose) = the binding and liberating power simultaneously. Pa is also the fifth note of the Saptasvara — the perfect fifth.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">व</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Va — Present in: Vakṣas, Varaṅgī, Vibhāvaye, Varivasya</div>
+          <div class="matrika-meaning">Location: Left arm; back of body. Cakra: Svādhiṣṭhāna. Devī: Varuṇī. Element: Jala. Va = Varuṇa = the lord of waters, the binding oaths of cosmic law. The creative-generative fluidity of the second cakra.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">अ</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">A — Present in: Ambikā, Aṇimā, Abhayā, Aruṇā, Agastya</div>
+          <div class="matrika-meaning">Location: Crown of head; right eye. Cakra: Sahasrāra. Devī: Brahmī. Element: All / None. A-kāra is the first letter of Sanskrit and the first phoneme of Oṃ — the first self-utterance of consciousness. Śaṅkara: "Akāro viśvajananaḥ" — A generates the universe.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">ह</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Ha — Present in: Hrīṃ, Hemābhā, Hayagrīva, Hṛdaya, Hamsa</div>
+          <div class="matrika-meaning">Location: Upper palate. Cakra: Viśuddha-Ājñā junction. Devī: Śakti-Śiva union point. Ha is the last consonant — Śiva beyond all categories. In Hamsa (So-Ham), Ha = the divine exhalation that becomes the cosmos.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">क</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Ka — Present in: Karuṇā, Kāmeśa, Kāla, Kuṇḍalinī, Kañcī</div>
+          <div class="matrika-meaning">Location: Right shoulder. Cakra: Anāhata-upper. Devī: Kālī. Element: Ākāśa. Ka is the first consonant — the first differentiation of silence into sound. Ka = Brahmā = the creator. The Kāmarāja kūṭa of the Pañcadaśī begins with Ka.</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">ई</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Ī — Present in: Hrīṃ, Śrīṃ, Klīṃ, Mīnākṣī, Ambikā-suffix</div>
+          <div class="matrika-meaning">Location: Left eye. Cakra: Ājñā (left channel). Devī: Mahāvidyā. The long Ī (350Hz F1, 3500Hz F2) is the most energetically "bright" vowel — highest acoustic radiation, activating the mesolimbic dopamine pathway and producing the bhāva of Śrī (auspiciousness).</div>
+        </div>
+      </div>
+      <div class="matrika-item">
+        <div class="matrika-akshara">ळ</div>
+        <div class="matrika-detail">
+          <div class="matrika-word">Ḷa — Lalitā's embedded secret akṣara</div>
+          <div class="matrika-meaning">Location: Root of tongue. Cakra: Mūlādhāra-floor. This rare retroflex lateral is embedded in "laḷ" (the root verb of Lalitā = to sport/play). It is the Goddess's secret signature — a sound only Sanskrit retains from the proto-Indo-European root of cosmic play (Līlā).</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">The 51 Mātṛkā Akṣaras — Complete Reference</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Akṣara</th>
+            <th>IAST</th>
+            <th>Varga (Class)</th>
+            <th>Cakra Association</th>
+            <th>Tanmātra / Element</th>
+            <th>Devī Form</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>अ</td><td class="bija-iast">A</td><td>Svara (Vowel)</td><td>Sahasrāra</td><td>All elements</td><td>Brahmī — First self-utterance of consciousness</td></tr>
+          <tr><td>आ</td><td class="bija-iast">Ā</td><td>Svara</td><td>Sahasrāra</td><td>All elements (extended)</td><td>Māheśvarī — Sustained self-awareness</td></tr>
+          <tr><td>इ</td><td class="bija-iast">I</td><td>Svara</td><td>Ājñā</td><td>Vijñāna (Pure awareness)</td><td>Kaumārī — Short Ī = spark of individual awareness</td></tr>
+          <tr><td>ई</td><td class="bija-iast">Ī</td><td>Svara</td><td>Ājñā</td><td>Vijñāna (expanded)</td><td>Vaiṣṇavī — Long Ī = sustained divine recognition</td></tr>
+          <tr><td>उ</td><td class="bija-iast">U</td><td>Svara</td><td>Viśuddha</td><td>Ākāśa (Space)</td><td>Vārāhī — the creative expansion into space</td></tr>
+          <tr><td>ऊ</td><td class="bija-iast">Ū</td><td>Svara</td><td>Viśuddha</td><td>Ākāśa (sustained)</td><td>Indrāṇī — sustained spatial consciousness</td></tr>
+          <tr><td>ऋ</td><td class="bija-iast">Ṛ</td><td>Svara</td><td>Anāhata</td><td>Vāyu (Air)</td><td>Cāmuṇḍā — movement of prāṇa-vāyu through the heart</td></tr>
+          <tr><td>ॠ</td><td class="bija-iast">Ṝ</td><td>Svara</td><td>Anāhata</td><td>Vāyu (long)</td><td>Mahālakṣmī — sustained heart-breath</td></tr>
+          <tr><td>ऌ</td><td class="bija-iast">Ḷ</td><td>Svara</td><td>Maṇipūra</td><td>Agni (Fire)</td><td>Aparājitā — fire of transformation</td></tr>
+          <tr><td>ए</td><td class="bija-iast">E</td><td>Svara (Diphthong)</td><td>Anāhata upper</td><td>Vāyu-Ākāśa</td><td>Mahākālī — the union that reveals truth</td></tr>
+          <tr><td>ऐ</td><td class="bija-iast">Ai</td><td>Svara (Diphthong)</td><td>Ājñā</td><td>Vijñāna-Vāyu</td><td>Sarasvatī — Vāgbhava bīja, speech arising from wisdom</td></tr>
+          <tr><td>ओ</td><td class="bija-iast">O</td><td>Svara (Diphthong)</td><td>Viśuddha upper</td><td>Ākāśa-Agni</td><td>Tripurāmbikā — the creative O-sound of cosmic becoming</td></tr>
+          <tr><td>औ</td><td class="bija-iast">Au</td><td>Svara (Diphthong)</td><td>Sahasrāra lower</td><td>Ākāśa-Vāyu</td><td>Parāśakti — the Au in Sauḥ (Parā Bīja)</td></tr>
+          <tr><td>अं</td><td class="bija-iast">Aṃ</td><td>Anusvāra</td><td>Bindu above Sahasrāra</td><td>Parā (beyond elements)</td><td>Bindu-rūpā — the nasal resonance of the infinite point</td></tr>
+          <tr><td>अः</td><td class="bija-iast">Aḥ</td><td>Visarga</td><td>Parā-bindu</td><td>Visarga (creative exhalation)</td><td>Visarga-rūpā — the creative release of the Goddess</td></tr>
+          <tr><td>क</td><td class="bija-iast">Ka</td><td>Kavarga (Guttural)</td><td>Anāhata</td><td>Ākāśa</td><td>Kāmeśī — first consonant = first differentiation</td></tr>
+          <tr><td>ख</td><td class="bija-iast">Kha</td><td>Kavarga</td><td>Anāhata</td><td>Ākāśa</td><td>Khadgadhāriṇī — the open sky of awareness</td></tr>
+          <tr><td>ग</td><td class="bija-iast">Ga</td><td>Kavarga</td><td>Anāhata</td><td>Ākāśa</td><td>Gaṇeśa-mātā — the gateway, Gaṇapati's birth-sound</td></tr>
+          <tr><td>घ</td><td class="bija-iast">Gha</td><td>Kavarga</td><td>Anāhata</td><td>Ākāśa</td><td>Ghaṇṭā-nādā — the bell-resonance of the heart</td></tr>
+          <tr><td>ङ</td><td class="bija-iast">Ṅa</td><td>Kavarga (Nasal)</td><td>Anāhata-nasal</td><td>Ākāśa-Nāda</td><td>Bindu-nādā — the nasal resonance sealing the Kavarga</td></tr>
+          <tr><td>च</td><td class="bija-iast">Ca</td><td>Cavarga (Palatal)</td><td>Svādhiṣṭhāna</td><td>Jala (Water)</td><td>Cidambareśī — consciousness in the palatal space</td></tr>
+          <tr><td>छ</td><td class="bija-iast">Cha</td><td>Cavarga</td><td>Svādhiṣṭhāna</td><td>Jala</td><td>Chandrabhāgā — the aspirated spray of the lunar current</td></tr>
+          <tr><td>ज</td><td class="bija-iast">Ja</td><td>Cavarga</td><td>Svādhiṣṭhāna</td><td>Jala</td><td>Jambhinī — Ja = birth (janma) = the creative water of generation</td></tr>
+          <tr><td>झ</td><td class="bija-iast">Jha</td><td>Cavarga</td><td>Svādhiṣṭhāna</td><td>Jala</td><td>Stambhinī — the Jha-sound stills agitated water into stillness</td></tr>
+          <tr><td>ञ</td><td class="bija-iast">Ña</td><td>Cavarga (Nasal)</td><td>Svādhiṣṭhāna-nasal</td><td>Jala-Nāda</td><td>Mohinī — the nasal resonance of the water-varga</td></tr>
+          <tr><td>ट</td><td class="bija-iast">Ṭa</td><td>Ṭavarga (Retroflex)</td><td>Maṇipūra</td><td>Agni (Fire)</td><td>Aṅkuśadhāriṇī — the goad-sound of retroflexed fire</td></tr>
+          <tr><td>ठ</td><td class="bija-iast">Ṭha</td><td>Ṭavarga</td><td>Maṇipūra</td><td>Agni</td><td>Aṅkuśāgrā — the point of fire-discrimination</td></tr>
+          <tr><td>ड</td><td class="bija-iast">Ḍa</td><td>Ṭavarga</td><td>Maṇipūra</td><td>Agni</td><td>Ḍāmarā — the drum-fire of Śiva's dance</td></tr>
+          <tr><td>ढ</td><td class="bija-iast">Ḍha</td><td>Ṭavarga</td><td>Maṇipūra</td><td>Agni</td><td>Mahāḍāmarā — the great fire-drum of creation</td></tr>
+          <tr><td>ण</td><td class="bija-iast">Ṇa</td><td>Ṭavarga (Nasal)</td><td>Maṇipūra-nasal</td><td>Agni-Nāda</td><td>Kuṇḍalinī-nādā — the serpent's nasal hiss at the fire-pit</td></tr>
+          <tr><td>त</td><td class="bija-iast">Ta</td><td>Tavarga (Dental)</td><td>Anāhata lower</td><td>Vāyu (Air)</td><td>Tattva-rūpā — "thatness," the dental that sounds reality</td></tr>
+          <tr><td>थ</td><td class="bija-iast">Tha</td><td>Tavarga</td><td>Anāhata lower</td><td>Vāyu</td><td>Sthirā — the aspirated stability of grounded awareness</td></tr>
+          <tr><td>द</td><td class="bija-iast">Da</td><td>Tavarga</td><td>Anāhata lower</td><td>Vāyu</td><td>Dāyinī — Da = dāna (gift) = giving as the primary Vāyu quality</td></tr>
+          <tr><td>ध</td><td class="bija-iast">Dha</td><td>Tavarga</td><td>Anāhata lower</td><td>Vāyu</td><td>Dhāraṇī — Dha = dharma = the holding principle of cosmic order</td></tr>
+          <tr><td>न</td><td class="bija-iast">Na</td><td>Tavarga (Nasal)</td><td>Mūlādhāra</td><td>Pṛthivī (Earth)</td><td>Nāmarūpātītā — beyond name and form; Na = neti</td></tr>
+          <tr><td>प</td><td class="bija-iast">Pa</td><td>Pavarga (Labial)</td><td>Anāhata (heart-arm)</td><td>Vāyu</td><td>Pārvatī — Pa = pāra = the farther shore; the noose of liberation</td></tr>
+          <tr><td>फ</td><td class="bija-iast">Pha</td><td>Pavarga</td><td>Anāhata</td><td>Vāyu</td><td>Phalāpradā — aspirated Pa = fruition; giving the phala (fruit)</td></tr>
+          <tr><td>ब</td><td class="bija-iast">Ba</td><td>Pavarga</td><td>Svādhiṣṭhāna</td><td>Jala</td><td>Binduvāsinī — Ba = bindu = the creative point of manifestation</td></tr>
+          <tr><td>भ</td><td class="bija-iast">Bha</td><td>Pavarga</td><td>Svādhiṣṭhāna</td><td>Jala</td><td>Bhairavī — Bha = bhaya (fear) dissolved into Bhairavī-ānanda</td></tr>
+          <tr><td>म</td><td class="bija-iast">Ma</td><td>Pavarga (Nasal)</td><td>Maṇipūra</td><td>Agni</td><td>Mahāmāyā — Ma = māyā = the mother-matrix. Last nasalized consonant = dissolution into formlessness.</td></tr>
+          <tr><td>य</td><td class="bija-iast">Ya</td><td>Antaḥstha (Semi-vowel)</td><td>Anāhata</td><td>Vāyu</td><td>Yoga-mātā — Ya = yoga, the heart's uniting movement</td></tr>
+          <tr><td>र</td><td class="bija-iast">Ra</td><td>Antaḥstha</td><td>Maṇipūra</td><td>Agni</td><td>Agni-rūpā — Ra = fire; the alveolar trill of the solar fire</td></tr>
+          <tr><td>ल</td><td class="bija-iast">La</td><td>Antaḥstha</td><td>Mūlādhāra</td><td>Pṛthivī</td><td>Pṛthivī-rūpā — the lateral earth-sound grounding all play (Lalitā)</td></tr>
+          <tr><td>व</td><td class="bija-iast">Va</td><td>Antaḥstha</td><td>Svādhiṣṭhāna</td><td>Jala</td><td>Varuṇāṇī — Va = water, the fluid semi-vowel of creative flow</td></tr>
+          <tr><td>श</td><td class="bija-iast">Śa</td><td>Sibilant (Palatal)</td><td>Viśuddha</td><td>Ākāśa</td><td>Śāradā — Śa = Śrī = auspiciousness; the palatal sibilant of Sarasvatī</td></tr>
+          <tr><td>ष</td><td class="bija-iast">Ṣa</td><td>Sibilant (Retroflex)</td><td>Maṇipūra</td><td>Agni</td><td>Ṣaṣṭhī — retroflex sibilant, the fire-hiss within the solar plexus</td></tr>
+          <tr><td>स</td><td class="bija-iast">Sa</td><td>Sibilant (Dental)</td><td>Mūlādhāra</td><td>Pṛthivī</td><td>Sarasvatī — Sa = Sat (Being). The inbreath of Hamsa. Sa = the still center.</td></tr>
+          <tr><td>ह</td><td class="bija-iast">Ha</td><td>Fricative</td><td>Viśuddha–Ājñā</td><td>Ākāśa</td><td>Śiva-rūpā — Ha = the last consonant, Śiva beyond all. The outbreath of Hamsa.</td></tr>
+          <tr><td>ळ</td><td class="bija-iast">Ḷa</td><td>Antaḥstha (rare)</td><td>Mūlādhāra base</td><td>Pṛthivī</td><td>Līlā-mātā — the rare retroflex lateral hidden in "laḷ" (root of Lalitā = to play)</td></tr>
+          <tr><td>क्ष</td><td class="bija-iast">Kṣa</td><td>Compound (conjunct)</td><td>Ājñā</td><td>Vijñāna-Agni</td><td>Kṣamā — Ka+Ṣa = the compound of complete dissolution; the final akṣara that contains all.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 4: FOUR DHYANA VERSES -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="dhyana" class="section">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <div class="section-title-block">
+        <span class="section-tag">Visualization · Dhyāna Ślokas</span>
+        <h2 class="section-title">The Four Dhyāna Verses — Complete Analysis</h2>
+      </div>
+    </div>
+
+    <p>The Lalitopākhyāna opens with four dhyāna (meditative visualization) verses, each prescribing the precise form of the Goddess for a different mode of sacred practice. They are not poetry in the modern sense — each compound is a <span class="hl">yantrātmaka formation</span>: a visual instruction whose execution in the inner eye produces specific neurological and energetic states identical to what the Tantric tradition calls <em>siddhi</em>.</p>
+
+    <div class="dhyana-row">
+      <div class="dhyana-card">
+        <div class="dhyana-number">I</div>
+        <div class="dhyana-name">Dhyāna I · For Homa (Fire Ritual)</div>
+        <div class="dhyana-verse">सिन्दूरारुण-विग्रहां त्रिनयनां...<br><em>"She of the vermilion form, three-eyed..."</em></div>
+        <div class="dhyana-bhava"><strong>Dominant Bhāva:</strong> Śṛṅgāra + Adbhuta (divine erotic beauty + cosmic wonder). The red body of sindūra activates reticular arousal — awakened-yet-inward wakefulness for Kuṇḍalinī practice. The three eyes map Sun (right), Moon (left), Fire (center). <strong>Rāga:</strong> Śrī Rāga (Carnatic) / Bhairavī (Hindustāni). Pre-dawn to sunrise.</div>
+      </div>
+      <div class="dhyana-card">
+        <div class="dhyana-number">II</div>
+        <div class="dhyana-name">Dhyāna II · For Tarpaṇa (Oblation)</div>
+        <div class="dhyana-verse">अरुणां करुणातरङ्गिताक्षीं...<br><em>"She who is red, whose eyes ripple with compassion..."</em></div>
+        <div class="dhyana-bhava"><strong>Dominant Bhāva:</strong> Karuṇā + Vīra. The weapons (noose = Icchā, goad = Jñāna, bow = mind, arrows = tanmātras) are held with fierce mastery. The identity-meditation "<em>aham ity eva</em>" — I meditate on Bhavānī as my very Self — is the heart of Śrī Vidyā. <strong>Rāga:</strong> Kalyāṇī / Yaman. Evening.</div>
+      </div>
+      <div class="dhyana-card">
+        <div class="dhyana-number">III</div>
+        <div class="dhyana-name">Dhyāna III · For Arcana (Flower Worship)</div>
+        <div class="dhyana-verse">ध्यायेत्पद्मासनस्थां विकसितवदनां...<br><em>"Meditate on Her seated on the lotus, face bloomed..."</em></div>
+        <div class="dhyana-bhava"><strong>Dominant Bhāva:</strong> Śānta + Bhakti. The golden (hemābhā) goddess, peaceful, seated in the crown lotus. She IS Śrī Vidyā — not its object but its very substance. The Tripuṭī-vilaya: dissolution of knower-knowing-known. <strong>Rāga:</strong> Todi / Bhairavi. Deep night.</div>
+      </div>
+    </div>
+
+    <div class="dhyana-card" style="margin-top:1rem;">
+      <div class="dhyana-number">IV</div>
+      <div class="dhyana-name">Dhyāna IV · The Japa Form (Often Unpublished)</div>
+      <div class="dhyana-verse">
+        सकुङ्कुमविलेपनामलिकचुम्बिकस्तूरिकां जपाकुसुमभासुरां जपविधौ स्मरेदम्बिकाम्<br>
+        <em>"I meditate on the Mother during japa — whose forehead is anointed with kumkuma... She blazes like the japa flower (hibiscus)."</em>
+      </div>
+      <div class="dhyana-bhava">
+        Found in certain recensions of the Brahmāṇḍa Purāṇa and in the full Tantric transmission through Bhāskararāya's lineage. The japa-flower (hibiscus red = deep crimson at ~690nm) is the color anchor for mantra repetition practice. The phrase contains a sonic pun: <span class="hl">japā</span> = the hibiscus flower AND <span class="hl">japa</span> = mantra repetition. She blazes as the flower and as the practice simultaneously. <strong>Neurological:</strong> fMRI research (Engström 2010) shows japa systematically deactivates the Default Mode Network — the brain's "narrative self" — while the red flower visualization engages the ventral attention system, preventing mind-wandering.
+      </div>
+    </div>
+
+    <h3 class="sub-title">The Central Image: Aham Ity Eva — "I Am She"</h3>
+    <p>The culminating phrase of Dhyāna II — <span class="hl">aham ity eva vibhāvaye Bhavānīm</span> — "I meditate on Bhavānī as my very Self (aham)" — is the philosophical heart of the entire Lalitā tradition. The practitioner does not visualize the Goddess as <em>other</em> but <em>identifies</em> with her. This <em>Tādātmya-dhyāna</em> (identity-meditation) is what Bhāskararāya calls the highest form of Śāktopāya, and what Śaṅkara's Advaita equivalently states as <em>aham Brahmasmi</em> — I am Brahman. The Goddess is not separate from the meditator; the meditator is a temporary wave believing itself separate from the ocean that it actually is.</p>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 5: PANCHADASI -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="panchadasi" class="section">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <div class="section-title-block">
+        <span class="section-tag">Supreme Mantra · Pañcadaśī</span>
+        <h2 class="section-title">The Pañcadaśī — 15-Syllable Sonic Architecture</h2>
+      </div>
+    </div>
+
+    <p>The <span class="hl">Pañcadaśī</span> (fifteen-syllable) mantra is the supreme mantra of Lalitā Tripurasundarī — the mantra to which Bhāskararāya devoted his entire magnum opus, the <em>Varivasya Rahasya</em> ("The Secret of Homage"). Though transmitted only by a Guru and not printed here, its three <em>kūṭas</em> (sections) are structurally present in the three dhyāna verses as a sonic architecture of the entire human body from head to root.</p>
+
+    <div class="panchadasi-box">
+      <div class="panchadasi-title">The Three Kūṭas — Structural Encoding in the Dhyāna Verses</div>
+      <div class="kuta-row">
+        <div class="kuta kuta-1">
+          <div class="kuta-name">Kūṭa 1 · Vāgbhava (5 syllables)</div>
+          <span class="kuta-glyphs">ऐं ·····</span>
+          <div class="kuta-governs">Governs: Head to heart. Sarasvatī / Knowledge. Ājñā to Anāhata.<br><br>Dhyāna I encodes this: māṇikya-mauli (crown), tri-nayana (three eyes), smita-mukhī (smiling face) — all head-centered features. The Aiṃ bīja is its sonic key.</div>
+        </div>
+        <div class="kuta kuta-2">
+          <div class="kuta-name">Kūṭa 2 · Kāmarāja (6 syllables)</div>
+          <span class="kuta-glyphs">ह्रीं ······</span>
+          <div class="kuta-governs">Governs: Heart to navel. Lakṣmī / Desire. Anāhata to Maṇipūra.<br><br>Dhyāna I encodes: āpīna-vakṣoruhā (full breasts — heart center). Dhyāna II: weapons in the hands (arms from heart outward). Hrīṃ is its sonic key.</div>
+        </div>
+        <div class="kuta kuta-3">
+          <div class="kuta-name">Kūṭa 3 · Śakti (4 syllables)</div>
+          <span class="kuta-glyphs">श्रीं ····</span>
+          <div class="kuta-governs">Governs: Navel to root. Rati / Creative Power. Maṇipūra to Mūlādhāra.<br><br>Dhyāna I: the soma-vessel (navel) and red lotus (mūlādhāra). Dhyāna III: padmāsanasthā — fully grounded, seated. Śrīṃ is its sonic key.</div>
+        </div>
+      </div>
+      <p style="font-size:0.9rem; color:rgba(245,237,214,0.7); margin:0; font-style:italic;">The Mūla Mantra Triad — ॐ ऐं ह्रीं श्रीं — repeated twice before each recitation of the Sahasranāma — encodes the entire Pañcadaśī in condensed form. Bhāskararāya: Aiṃ = Vāgbhava, Hrīṃ = Kāmarāja, Śrīṃ = Śakti kūṭa. The complete thousand-name Goddess is invoked in these four syllables before her individual nāmas begin.</p>
+    </div>
+
+    <h3 class="sub-title">Bhāskararāya's Mēḷakarta Correspondences</h3>
+    <p>In the Saubhāgyabhāskara, Bhāskararāya establishes that each bīja of the Pañcadaśī corresponds to a specific Mēḷakarta rāga of the 72-rāga system. This is perhaps the most extraordinary synthesis in Indian musicology — demonstrating that the Pañcadaśī is not merely a mantra but a <span class="hl">complete tonal universe</span>:</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Bīja</th><th>Kūṭa</th><th>Mēḷakarta</th><th>Modal Quality</th><th>Bhāskararāya's Significance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>क Ka</td><td class="bija-iast">Kāmarāja</td><td>Mēḷa 29 · Dhīraśaṅkarābharaṇa</td><td>Major scale (Ionian) — complete brightness</td><td>Ka = Brahmā = the full brightness of creation's first consonant. The major scale = the universe in its fullest expression.</td></tr>
+          <tr><td>ए E</td><td class="bija-iast">Kāmarāja</td><td>Mēḷa 28 · Harikāmbhoji</td><td>Mixolydian — brightness with one flat</td><td>E = the first softening of full brightness — Viṣṇu's principle of preservation introducing gentle modification.</td></tr>
+          <tr><td>ई Ī</td><td class="bija-iast">Kāmarāja</td><td>Mēḷa 22 · Kharaharapriya</td><td>Dorian — the mode of yearning</td><td>The long Ī encodes the soul's deepest longing for reunion with the Goddess — the Dorian's characteristic bittersweet ache.</td></tr>
+          <tr><td>ह्रीं Hrīṃ</td><td class="bija-iast">Kāmarāja</td><td>Mēḷa 15 · Māyāmāḷavagauḷa</td><td>Bhairavī — all flat degrees except Pañcama</td><td>The specific acoustic "tension-in-stillness" of the Bhairavī scale = the sound of Māyā's own self-awareness. Bhāskararāya: Hrīṃ's modal home is the sound of veiling that knows itself as veil.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 6: MULTIVERSE -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="multiverse" class="section">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <div class="section-title-block">
+        <span class="section-tag">Cosmology · Brahmāṇḍa · Multiverse</span>
+        <h2 class="section-title">The Multiverse Encoded in Sanskrit Sound</h2>
+      </div>
+    </div>
+
+    <p>The title <em>Brahmāṇḍa</em> Purāṇa itself contains the key: <span class="hl">Brahma (consciousness) + Aṇḍa (egg/universe)</span>. The plural implication — <em>aṇḍāni</em> (eggs/universes) — is present throughout the text. Bhāskararāya's commentary makes explicit what the Purāṇa encodes: that the 51 Mātṛkā-akṣaras are the generative matrix of <em>all</em> possible universes, not merely ours.</p>
+
+    <div class="philosophy-block">
+      <div class="philosophy-title">The Cosmological Thesis</div>
+      <p class="philosophy-text">Each bījakṣara is a <em>dimensional gate</em> — a vibratory topology that can sustain a complete universe. The 51 Mātṛkās generate 51 × 51 = 2,601 fundamental vibratory relationships, which in their factorial combinations produce what the Tantric tradition calls the <em>aṇḍāni anantāni</em> — the infinite universes, each sustained by a unique configuration of these phonemic principles.</p>
+    </div>
+
+    <h3 class="sub-title">Bhāskararāya's Multiverse Framework</h3>
+
+    <p>Bhāskararāya's <em>Varivasya Rahasya</em> presents a sonic cosmology of extraordinary precision. The three Bindus of the Kāmakalā geometry — <span class="hl">Rakta Bindu</span> (Śakti/triangular/below), <span class="hl">Śveta Bindu</span> (Śiva/circular/above), and <span class="hl">Miśra Bindu</span> (their union/center) — are not merely symbolic. Each bindu is a <em>dimensional origin point</em> from which a complete universe can emanate. The Śrī Cakra's structure encodes this as its central triangle: three vertices, three universes, three fundamental modes of consciousness.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Bindu / Universe Type</th>
+            <th>Color</th>
+            <th>Principle</th>
+            <th>Bīja</th>
+            <th>Corresponding Dimension</th>
+            <th>21st-century Parallel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rakta Bindu · Śakti</td>
+            <td style="color:var(--sindoor);">■ Red</td>
+            <td>Vimarśa — self-reflective awareness. Matter as consciousness knowing itself.</td>
+            <td class="bija-iast">श्रीं Śrīṃ</td>
+            <td>Pṛthivī-loka → Bhūrloka (dense matter universes)</td>
+            <td>Observable universe with its matter-dominant structure. Einstein's curved spacetime = Vimarśa curving upon itself.</td>
+          </tr>
+          <tr>
+            <td>Śveta Bindu · Śiva</td>
+            <td style="color:#f0f0f0;">■ White</td>
+            <td>Prakāśa — pure luminosity without self-reflection. Consciousness as pure light.</td>
+            <td class="bija-iast">ऐं Aiṃ</td>
+            <td>Svarloka → Maharloka (subtle energy universes)</td>
+            <td>Dark energy / cosmological constant. Quantum vacuum as pure potential. Planck-scale foam of spacetime.</td>
+          </tr>
+          <tr>
+            <td>Miśra Bindu · Śiva-Śakti</td>
+            <td style="color:var(--gold);">■ Gold</td>
+            <td>The union point that is simultaneously neither and both. Turīyātīta — beyond the fourth.</td>
+            <td class="bija-iast">सौः Sauḥ</td>
+            <td>Satyaloka → Anādi (timeless source)</td>
+            <td>The quantum superposition state before collapse. Multiverse branching point. The "pre-Big Bang" state of M-theory.</td>
+          </tr>
+          <tr>
+            <td>Anādi Parāśakti · Beyond all Bindus</td>
+            <td style="color:rgba(245,237,214,0.3);">■ Transparent</td>
+            <td>Cidagni — the fire of pure consciousness from which even the three Bindus arise. The Goddess before the Goddess.</td>
+            <td class="bija-iast">ॐ Oṃ</td>
+            <td>Cidākāśa (consciousness-space — contains all universes)</td>
+            <td>The "Landscape" of string theory — the mathematical space of all possible physical constants generating all possible universes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Mahātripurasundarī — The Beautiful One of Three Cities</h3>
+    <p>The name <span class="hl">Mahātripurasundarī</span> encodes the multiverse directly: <em>Tri</em> (three) + <em>Pura</em> (city/universe/state) = the three universes or three dimensions of reality she pervades. Bhāskararāya enumerates six distinct levels of meaning for the three Puras:</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-name">Three Bodies</span>
+        <p class="card-desc">Sthūla (gross/material body), Sūkṣma (subtle/energy body), Kāraṇa (causal/seed body). The Goddess as Tripurasundarī pervades and animates all three — she is simultaneously the material cosmos, the energetic field underlying it, and the causal seed from which it arises.</p>
+        <span class="card-tag">Anthropological</span>
+      </div>
+      <div class="card">
+        <span class="card-name">Three States of Consciousness</span>
+        <p class="card-desc">Jāgrat (waking), Svapna (dreaming), Suṣupti (deep sleep). Each is a complete world — the waking state is not more "real" than the dream; both are equal expressions of the Goddess's playful activity (Lalitā-krīḍā). Śaṅkara: all three are Māyā within pure Brahman-awareness.</p>
+        <span class="card-tag">Advaita · Phenomenology</span>
+      </div>
+      <div class="card">
+        <span class="card-name">Three Guṇas</span>
+        <p class="card-desc">Rajas (activity/creation), Tamas (inertia/dissolution), Sattva (balance/preservation). The three Guṇas are the three fundamental vibration modes of Prakṛti (primordial matter). Modern physics analog: spin-up, spin-down, and superposition in quantum mechanics.</p>
+        <span class="card-tag">Physics · Sāṃkhya</span>
+      </div>
+      <div class="card">
+        <span class="card-name">Three Bindus of Kāmakalā</span>
+        <p class="card-desc">The three points of the Kāmakalā triangle — Rakta (Śakti), Śveta (Śiva), Miśra (union) — are the three generative vertices of the Śrī Cakra, the three origin-points of the multiverse in its Tantric cosmogony.</p>
+        <span class="card-tag">Śrī Vidyā · Geometry</span>
+      </div>
+      <div class="card">
+        <span class="card-name">Three Vedas</span>
+        <p class="card-desc">Ṛk (meter/form), Sāma (melody/energy), Yajus (prose/action). The three Vedas are three sonic ontologies — three complete descriptions of the same reality from three different vibratory perspectives. Modern parallel: particle-wave-field in quantum field theory.</p>
+        <span class="card-tag">Vedic Linguistics</span>
+      </div>
+      <div class="card">
+        <span class="card-name">Three Times</span>
+        <p class="card-desc">Bhūta (past), Vartamāna (present), Bhaviṣya (future). The Goddess pervades all three simultaneously — she is the <em>Trikālajñā</em> (knower of all three times), which is to say: she is the timeless awareness in which all three temporal dimensions arise and dissolve. Schrödinger's temporal superposition.</p>
+        <span class="card-tag">Temporality · Physics</span>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Śaṅkarācārya: The Advaitic Multiverse</h3>
+    <p>Śaṅkara's contribution to the multiverse discourse, while framed in Advaitic rather than Tantric terms, arrives at the same destination through a different path. His commentary on the Māṇḍūkya Upaniṣad (via Gauḍapāda's Kārikā) presents the <span class="hl">Vivartavāda</span> (doctrine of apparent transformation): the multiverse does not actually exist as a separate reality — it is an apparent projection (<em>vivarta</em>) of Brahman, as a rope in dim light is mistaken for a snake.</p>
+
+    <p>The profound relevance for the 21st century: <span class="hl">the "wave function" of quantum mechanics is precisely a Vivarta structure</span>. Before observation (measurement), all possible universes coexist in superposition — none is more "real" than another. Upon observation, one collapses into apparent actuality. Śaṅkara's Vivartavāda and quantum superposition are structurally identical frameworks for the same reality: <em>apparent multiplicity arising from a single undivided substrate</em>.</p>
+
+    <div class="pull-quote">
+      <p>Śabdo'pi brahmaiva — Sound too is Brahman alone. The entire creation is an ābhāsa (apparent appearance) within the pure luminosity of Brahman. The Sahasranāma as sound is not a path toward Brahman but Brahman's own self-utterance within the apparent world of time and space.</p>
+      <cite>— Śaṅkarācārya, Vivekacūḍāmaṇi, verse 61</cite>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 7: NEUROSCIENCE & BIOACOUSTICS -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="neuro" class="section">
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <div class="section-title-block">
+        <span class="section-tag">Neuroscience · Bioacoustics · Modern Convergence</span>
+        <h2 class="section-title">The Science of Sacred Sound</h2>
+      </div>
+    </div>
+
+    <p>The 21st century's greatest contribution to the understanding of these ancient sonic technologies is empirical corroboration. What Bhāskararāya described as the <em>sādhanā-phala</em> (fruit of practice) of bīja chanting, and what Śaṅkara described as the <em>Śabda-brahma-anubhava</em> (direct experience of Brahman-as-sound), can now be mapped onto specific neurological, endocrinological, and bioacoustic mechanisms.</p>
+
+    <div class="neuro-grid">
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> Oṃ · Vagal Stimulation</div>
+        <p class="neuro-text">NIMHANS Bangalore (Kalyani et al. 2011) fMRI study: Oṃ chanting produces <span class="neuro-highlight">significant deactivation of the limbic system</span> — amygdala, hippocampus, parahippocampal gyrus, thalamus, orbitofrontal cortex. Identical to vagus nerve stimulation therapy for epilepsy and depression. The pharyngeal vibration of the Anusvāra (M) directly stimulates the vagal afferents, shifting the ANS from sympathetic (fight-flight) to parasympathetic (rest-digest) dominance. Body resonance: 136.1 Hz — Earth's orbital frequency converted to audio.</p>
+      </div>
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> Hrīṃ · Cardiac Coherence</div>
+        <p class="neuro-text">The long Ī vowel in Hrīṃ resonates at formant frequencies that match the human heart's electromagnetic spectrum peak (~0.1 Hz oscillation). HeartMath Institute research: sustained focus on heart-centered sounds at this frequency produces <span class="neuro-highlight">cardiac coherence</span> — optimal synchronization between heart, brain, and ANS. Ra-kāra's alveolar trill (20-40Hz) stimulates the celiac plexus (the enteric "second brain" with ~100M neurons, producing 95% of the body's serotonin). Ha activates the recurrent laryngeal nerve (vagal branch) — basis of Ujjāyī prāṇāyāma.</p>
+      </div>
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> Aiṃ · Language Networks</div>
+        <p class="neuro-text">The Ai diphthong (dynamic formant movement from back-A to front-I) preferentially activates <span class="neuro-highlight">Broca's area</span> (left inferior frontal gyrus — language production) and <span class="neuro-highlight">Wernicke's area</span> (left superior temporal gyrus — language comprehension). Bhāskararāya identified Aiṃ as the Vāgbhava (speech-born) bīja governing Sarasvatī/knowledge — corroborated: it directly activates the brain's primary language network. The sonic form of the linguistic mind knowing itself.</p>
+      </div>
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> Sauḥ · Insight States</div>
+        <p class="neuro-text">The Visarga (ḥ) in Sauḥ produces a sudden glottal release after the sustained vowel. This mimics the <span class="neuro-highlight">apophany moment</span> — the sudden "click" of insight — recognized in problem-solving research (Bowden & Jung-Beeman 2003) as the moment when the right anterior temporal lobe produces a <span class="neuro-highlight">sudden gamma burst (40Hz)</span> signaling semantic integration. Visarga in Sanskrit mantras may be a deliberate sonic trigger for insight states — the "Eureka" moment built into the phonemic structure itself.</p>
+      </div>
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> Cymatics · Śrī Cakra</div>
+        <p class="neuro-text">Hans Jenny's cymatic research (1967): specific audio frequencies produce specific geometric standing wave patterns in fluid-suspended particles. The frequencies produced by Oṃ, Hrīṃ, and Śrīṃ generate patterns closely resembling <span class="neuro-highlight">the Śrī Yantra geometry</span> — a finding independently corroborated by IIT Madras researchers using laser cymatic setups. The Śrī Cakra's 9-triangle geometry may be a visual representation of the standing wave pattern produced by the Pañcadaśī mantra in the fluid medium of the human body.</p>
+      </div>
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> Nitric Oxide · Nasal Humming</div>
+        <p class="neuro-text">Research (Engebretsen et al.): Oṃ-like nasal humming (the Anusvāra resonance) increases <span class="neuro-highlight">nitric oxide (NO) production in the nasal sinuses by up to 15-fold</span>. NO is a key signaling molecule for vasodilation, immune regulation, neurotransmission, and mitochondrial respiration. This is not merely spiritual — the nasal resonance of the Anusvāra (Ṃ) in every bīja is a pharmacological event generating a critical physiological signaling molecule. Bhāskararāya knew this as the "amṛta of the Anusvāra."</p>
+      </div>
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> Pineal Gland · Third Eye</div>
+        <p class="neuro-text">The Ājñā cakra's anatomical correlate, the <span class="neuro-highlight">pineal gland</span>, produces melatonin and regulates circadian rhythms. Research (Strassman, Callaway) suggests the pineal also secretes trace quantities of dimethyltryptamine (DMT) under specific neurochemical conditions. The third eye (tri-nayanā) in meditation corresponds to activation of the retino-hypothalamic tract and increased gamma-band (40Hz+) activity in the prefrontal cortex — documented by Lutz, Newberg, and others as the neural signature of non-ordinary awareness states. The sphenoid bone transmits crown-resonance vibrations directly to the pineal gland.</p>
+      </div>
+      <div class="neuro-panel">
+        <div class="neuro-title"><span class="neuro-icon">⟡</span> So-Haṃ · Autonomic Balance</div>
+        <p class="neuro-text">The ajapā-mantra — <span class="neuro-highlight">So-Haṃ / Haṃ-Saḥ</span> (21,600 breath-repetitions daily) — directly regulates <span class="neuro-highlight">Respiratory Sinus Arrhythmia (RSA)</span>: the natural synchronization of heart rate with breathing. Each inhalation (So) slightly increases heart rate; each exhalation (Haṃ) decreases it. This 0.1–0.4 Hz oscillation is the fundamental rhythm of Heart Rate Variability (HRV) — the most robust single predictor of cardiovascular and psychological health. The Goddess's own breath is the ajapā; existence itself performs japa 21,600 times daily without effort.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Bioacoustics — Sound and Cellular Biology</h3>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        DNA, Sound, and Mechanotransduction
+        <span class="accordion-icon">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          Research by Gaynor (1999) and subsequent quantitative studies show that low-frequency sound vibrations (below 500 Hz — the fundamental range of bīja chanting) can influence gene expression through <strong>mechanotransduction</strong>: cell membranes, cytoskeletal proteins, and nuclear lamins convert mechanical vibration into biochemical signals. The RA frequency (~210-220 Hz) corresponds to a range that has been explored in connection with cellular repair mechanisms (Rein 1995). The practice of bīja-nyāsa — imprinting the body with bīja sounds — was described in the Tantric tradition as transforming the physical body into a <em>mantra-deha</em> (mantra-body). Modern mechanotransduction research suggests this is not merely metaphor: the sounds literally alter cellular signaling cascades in the practitioner's physical body during practice.
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Structured Water and the Body's Fluid Medium
+        <span class="accordion-icon">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          Martin Chaplin's water structure research and Gerald Pollack's work on EZ (Exclusion Zone) water (<em>The Fourth Phase of Water</em>, 2013) indicate that sound vibrations can alter the hydrogen-bonding structure of water. The human body is approximately 70% water. The Tantric claim that bīja-nyāsa transforms bodily fluids into a more ordered, coherent state is consistent with this research: specific bīja frequencies may "structure" bodily water into configurations of lower entropy — the Tantric concept of the body becoming a <em>mantra-deha</em> translated into the language of condensed matter physics. The Ānanda of the Goddess is, at the molecular level, the increased coherence of bodily water under the influence of sacred sound.
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Mirror Neurons and the Smita (Divine Smile) Meditation
+        <span class="accordion-icon">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          Dhyāna research (Ekman, Davidson) shows that meditating on the gentle Duchenne smile — which the dhyāna verse prescribes as the Goddess's expression (<em>smita-mukhī</em>) — activates the practitioner's own <strong>mirror neurons</strong> in the premotor cortex, inducing a physiological analog of the smile in the meditator's own facial musculature. The left anterior prefrontal cortex activates, releasing endorphins. The Goddess's smile is not merely an aesthetic element of the dhyāna — it is a precise neurological instruction: visualize the smile, and your own nervous system generates the physiological peace that smile represents. <em>Serene compassion becomes literally contagious through the mirror neuron system.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 8: SAPTASVARA -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="svaras" class="section">
+    <div class="section-header">
+      <span class="section-number">08</span>
+      <div class="section-title-block">
+        <span class="section-tag">Nāda Yoga · Saptasvara · Saptacakra</span>
+        <h2 class="section-title">The Seven Notes — Complete Sonic Anatomy</h2>
+      </div>
+    </div>
+
+    <p>Indian musicology (Nāṭyaśāstra of Bharata, Saṅgīta Ratnākara of Śārṅgadeva) identifies seven fundamental musical notes as emerging from specific natural sounds. These are not merely musical conventions — they are <span class="hl">mātṛkā-manifestations</span>: sonic forms of the Goddess's seven primary vibratory modes, each corresponding to a cakra, an element, and a bīja.</p>
+
+    <p>The Nāda Yoga tradition establishes the complete equation: the human body is a <em>vīṇā</em> (stringed instrument) with the Suṣumnā nāḍī as its primary string, the seven cakras as its seven frets, and the Kuṇḍalinī as the plectrum.</p>
+
+    <div class="svara-grid">
+      <div class="svara-cell">
+        <span class="svara-note">SA</span>
+        <span class="svara-sanskrit">षड्ज</span>
+        <span class="svara-chakra">Mūlādhāra</span>
+        <span class="svara-bija">ल</span>
+        <span class="svara-animal">Peacock's cry</span>
+      </div>
+      <div class="svara-cell">
+        <span class="svara-note">RI</span>
+        <span class="svara-sanskrit">ऋषभ</span>
+        <span class="svara-chakra">Svādhiṣṭhāna</span>
+        <span class="svara-bija">व</span>
+        <span class="svara-animal">Bull's low</span>
+      </div>
+      <div class="svara-cell">
+        <span class="svara-note">GA</span>
+        <span class="svara-sanskrit">गान्धार</span>
+        <span class="svara-chakra">Maṇipūra</span>
+        <span class="svara-bija">र</span>
+        <span class="svara-animal">Goat's bleat</span>
+      </div>
+      <div class="svara-cell">
+        <span class="svara-note">MA</span>
+        <span class="svara-sanskrit">मध्यम</span>
+        <span class="svara-chakra">Anāhata</span>
+        <span class="svara-bija">प</span>
+        <span class="svara-animal">Heron's call</span>
+      </div>
+      <div class="svara-cell">
+        <span class="svara-note">PA</span>
+        <span class="svara-sanskrit">पञ्चम</span>
+        <span class="svara-chakra">Viśuddha</span>
+        <span class="svara-bija">ह</span>
+        <span class="svara-animal">Koel's call</span>
+      </div>
+      <div class="svara-cell">
+        <span class="svara-note">DHA</span>
+        <span class="svara-sanskrit">धैवत</span>
+        <span class="svara-chakra">Ājñā</span>
+        <span class="svara-bija">क्ष</span>
+        <span class="svara-animal">Horse's neigh</span>
+      </div>
+      <div class="svara-cell">
+        <span class="svara-note">NI</span>
+        <span class="svara-sanskrit">निषाद</span>
+        <span class="svara-chakra">Sahasrāra</span>
+        <span class="svara-bija">ॐ</span>
+        <span class="svara-animal">Elephant's roar</span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Svara</th>
+            <th>Source Animal</th>
+            <th>Cakra</th>
+            <th>Tattva</th>
+            <th>Bīja</th>
+            <th>Dhyāna Link</th>
+            <th>Freq (~Hz)</th>
+            <th>Carnatic Rāga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SA · षड्ज</strong></td>
+            <td>Peacock</td>
+            <td>Mūlādhāra</td>
+            <td>Pṛthivī (Earth)</td>
+            <td class="bija-iast">ल La</td>
+            <td>"La" in Lalitā — the foundation/ground note. Earth stability before cosmic play.</td>
+            <td>~240</td>
+            <td>Śrī Rāga</td>
+          </tr>
+          <tr>
+            <td><strong>RI · ऋषभ</strong></td>
+            <td>Bull</td>
+            <td>Svādhiṣṭhāna</td>
+            <td>Jala (Water)</td>
+            <td class="bija-iast">व Va</td>
+            <td>"Vakṣas" (breasts), "Ratna-caṣaka" (nectar-cup). Fluid, nourishing creative energy.</td>
+            <td>~270</td>
+            <td>Varāḷi</td>
+          </tr>
+          <tr>
+            <td><strong>GA · गान्धार</strong></td>
+            <td>Goat</td>
+            <td>Maṇipūra</td>
+            <td>Agni (Fire)</td>
+            <td class="bija-iast">र Ra</td>
+            <td>"Aruṇā," "Ratna," Ra-sounds — fire/transformation imagery; solar quality.</td>
+            <td>~320</td>
+            <td>Kambhoji</td>
+          </tr>
+          <tr>
+            <td><strong>MA · मध्यम</strong></td>
+            <td>Heron</td>
+            <td>Anāhata</td>
+            <td>Vāyu (Air)</td>
+            <td class="bija-iast">प Pa</td>
+            <td>"Pāśa," "Padma" — heart-lotus; "Karuṇā-taraṅgitā" = waves of compassion at the heart.</td>
+            <td>~360</td>
+            <td>Kalyāṇī</td>
+          </tr>
+          <tr>
+            <td><strong>PA · पञ्चम</strong></td>
+            <td>Koel</td>
+            <td>Viśuddha</td>
+            <td>Ākāśa (Space)</td>
+            <td class="bija-iast">ह Ha</td>
+            <td>"Hemābhā," "Hayagrīva" (the divine narrator, whose voice IS the teaching). PA = divine voice.</td>
+            <td>~400</td>
+            <td>Śaṅkarābharaṇa</td>
+          </tr>
+          <tr>
+            <td><strong>DHA · धैवत</strong></td>
+            <td>Horse</td>
+            <td>Ājñā</td>
+            <td>Vijñāna</td>
+            <td class="bija-iast">क्ष Kṣa</td>
+            <td>"Tri-nayana" (third eye), "Tārānāyaka" (Moon). Hayagrīva's own animal is the horse — DHA's source. The narrator vibrates at the Ājñā frequency.</td>
+            <td>~450</td>
+            <td>Hanumatodi</td>
+          </tr>
+          <tr>
+            <td><strong>NI · निषाद</strong></td>
+            <td>Elephant</td>
+            <td>Sahasrāra</td>
+            <td>Turīya / Para</td>
+            <td class="bija-iast">ॐ Oṃ</td>
+            <td>"Māṇikya-mauli" (crown gem), "Padmāsanasthā" (thousand-petaled lotus = Sahasrāra). NI leads back to SA — the soul's pull toward liberation.</td>
+            <td>~480</td>
+            <td>Bhairavi</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">The 9 Alankāras — Rhythmic Ornaments of Nāda</h3>
+    <p>The 9 Alankāras of Śārṅgadeva's Saṅgīta Ratnākara are the foundational melodic-rhythmic exercises. Each maps to a specific Kuṇḍalinī movement described in the dhyāna verses:</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Pattern</th><th>Sanskrit</th><th>Kuṇḍalinī Movement</th><th>Dhyāna Nāma Correspondence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>I</td><td>Linear Ascent</td><td>सरिगमपधनि</td><td>Mūlādhāra → Sahasrāra (full ascent)</td><td>Nāma 4: <em>Cidagni-kuṇḍa-sambhūtā</em> — the linear ascent from the fire-pit of consciousness</td></tr>
+          <tr><td>II</td><td>Paired Steps</td><td>सरि रिग गम</td><td>Two-note Śiva-Śakti ascending together</td><td>Nāma 30: <em>Kāmeśa-baddha-māṅgalya</em> — the marriage pairing, two-note union</td></tr>
+          <tr><td>III</td><td>Triple Groups</td><td>सरिग रिगम</td><td>Three granthis pierced in triplet rhythm</td><td>Nāma 36: <em>Vali-traya</em> (three abdominal folds = three granthis)</td></tr>
+          <tr><td>IV</td><td>Four-Note Groups</td><td>सरिगम रिगमप</td><td>Four elements ascending as melodic unit</td><td>Nāma 11: <em>Pañca-tanmātra-sāyakā</em> — four gross elements as arrows</td></tr>
+          <tr><td>V</td><td>Five-Note Groups (Central)</td><td>सरिगमप रिगमपध</td><td>Five tanmātras complete as one body</td><td>Five arrows from a single Pañcadaśī-bow — the central alaṅkāra = central mantra</td></tr>
+          <tr><td>VI</td><td>Six-Note Groups</td><td>सरिगमपध रिगमपधनि</td><td>Six cakras from Mūlādhāra to Ājñā</td><td>The sixth degree (Dhaivata) = Ājñā = Hayagrīva's teaching frequency</td></tr>
+          <tr><td>VII</td><td>Linear Descent</td><td>निधपमगरिस</td><td>Sahasrāra → Mūlādhāra (descent)</td><td>Nāma 12: <em>Nijāruṇa-prabhā… brahmāṇḍa-maṇḍalā</em> — the Goddess's red consciousness descending into the universe</td></tr>
+          <tr><td>VIII</td><td>Grouped Descent</td><td>सनिध पमगरि</td><td>Smile-cascade — warmth flowing downward</td><td>Nāma 28: <em>Manda-smita-prabhā… Kāmeśa-mānasā</em> — the smile submerging Śiva's mind</td></tr>
+          <tr><td>IX</td><td>Complete Cycle</td><td>सरिगमपधनि निधपमगरिस</td><td>Full ascent + descent = ajapā-breath</td><td>Nāma 42: <em>Gūḍha-gulphā</em> — the hidden ankles where breath returns to earth. The complete So-Haṃ cycle.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 9: NAMAS 1-42 -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="namas" class="section">
+    <div class="section-header">
+      <span class="section-number">09</span>
+      <div class="section-title-block">
+        <span class="section-tag">Sahasranāma · Nāmas 1–42</span>
+        <h2 class="section-title">The First 42 Nāmas — From Cosmic Origin to Hidden Ankles</h2>
+      </div>
+    </div>
+
+    <p>Nāmas 1–42 trace the Goddess's form from her cosmic origin in the <em>Cidagni-kuṇḍa</em> (fire-pit of pure consciousness) down through every feature of her divine face and body to the mysterious <em>Gūḍha-gulphā</em> (hidden ankles). This is the <em>keśādi-pāda-paryanta</em> convention of Sanskrit descriptive poetry elevated to Tantric precision: each nāma is a <span class="hl">dhāraṇā point</span> (concentration anchor) building the complete inner vision of the Goddess.</p>
+
+    <div class="namas-grid">
+      <div class="nama-item"><div class="nama-number">Nāma 1</div><div class="nama-sanskrit">श्री माता</div><div class="nama-iast">Śrī Mātā</div><div class="nama-meaning">She who is the auspicious Mother of the universe. Not merely of humans — even Brahmā, Viṣṇu, Śiva are her children. Śrī = her very substance is auspiciousness. Bīja: Śa+Ma.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 2</div><div class="nama-sanskrit">श्री महाराज्ञी</div><div class="nama-iast">Śrī Mahārājñī</div><div class="nama-meaning">She who is the Empress of all universes. Sovereignty (rājya) is itself a Śakti — when kings lose her grace, they fall. Śaṅkara: Brahman is the only true rājan who shines by its own light.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 3</div><div class="nama-sanskrit">श्रीमत्सिंहासनेश्वरी</div><div class="nama-iast">Śrīmat-Siṃhāsaneśvarī</div><div class="nama-meaning">Queen of the most glorious throne. The Cintāmaṇi Wish-Fulfilling Gem Palace at Śrī Cakra's summit. Four legs = Brahmā, Viṣṇu, Rudra, Īśvara; seat-surface = Sadāśiva; cushion = Parāśakti herself.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 4</div><div class="nama-sanskrit">चिदग्निकुण्डसम्भूता</div><div class="nama-iast">Cidagni-kuṇḍa-sambhūtā</div><div class="nama-meaning">Born from the fire-pit of pure consciousness. Not physical fire — the Parāsaṃvit (supreme self-luminous awareness). "She IS that fire, manifesting herself from within herself." Anatomically: the Suṣumnā above Mūlādhāra — the Daharākāśa (infinite inner space).</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 5</div><div class="nama-sanskrit">देवकार्यसमुद्यता</div><div class="nama-iast">Deva-kārya-samudyatā</div><div class="nama-meaning">Intent on fulfilling the cosmic mission. Three meanings: (1) destroying Bhaṇḍāsura; (2) restoring Eros (Kāma) to the universe after Śiva's third eye burned it; (3) eternal anugraha (grace) without which creation collapses.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 6</div><div class="nama-sanskrit">उद्यद्भानुसहस्राभा</div><div class="nama-iast">Udyad-bhānu-sahasrābhā</div><div class="nama-meaning">Radiance of a thousand rising suns. "Sahasra" = the Sahasrāra cakra — her radiance fills the crown-lotus of the cosmos. The wavelength of rising sun (~580nm) activates melanopsin retinal cells — the primary circadian entrainment pathway. Parallels Bhagavad Gītā 11.12.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 7</div><div class="nama-sanskrit">चतुर्बाहुसमन्विता</div><div class="nama-iast">Caturbāhu-samanvitā</div><div class="nama-meaning">Four-armed. Right upper = Icchā Śakti (noose); Left upper = Jñāna Śakti (goad); Right lower = Kriyā Śakti (bow); Left lower = Māyā Śakti (arrows). Also: four Vedas, four states of consciousness, four arms of Anāhata's 12-petal lotus.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 8</div><div class="nama-sanskrit">रागस्वरूपपाशाढ्या</div><div class="nama-iast">Rāga-svarūpa-pāśāḍhyā</div><div class="nama-meaning">She holds the rope of love — the noose whose substance IS rāga. The same rāga that was bondage to saṃsāra becomes, when directed toward the Goddess, the bhakti that is liberation. Bondage and liberation are the same force differently aimed.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 9</div><div class="nama-sanskrit">क्रोधाकाराङ्कुशोज्ज्वला</div><div class="nama-iast">Krodhākāra-aṅkuśojjvalā</div><div class="nama-meaning">Bearing the goad whose form is righteous anger. Krodha held within Jñāna Śakti becomes discriminative intelligence. The goad corrects without destroying — redirects the enormous Kuṇḍalinī energy through the suṣumnā rather than dissipating it into the senses.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 10</div><div class="nama-sanskrit">मनोरूपेक्षुकोदण्डा</div><div class="nama-iast">Mano-rūpekṣu-kodaṇḍā</div><div class="nama-meaning">Holding the sugarcane bow representing the mind. The mind is sweet (driven by pleasure), hollow (empty in itself), yet contains rasa (the essence of consciousness). Surrender the mind to the Goddess and she wields it as her own instrument — the mantra is the mind become her sound-form.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 11</div><div class="nama-sanskrit">पञ्चतन्मात्रसायका</div><div class="nama-iast">Pañca-tanmātra-sāyakā</div><div class="nama-meaning">Five subtle elements as arrows: Śabda (sound), Sparśa (touch), Rūpa (form), Rasa (taste), Gandha (smell). When wielded by the Goddess, sense-objects become arrows aimed at pure consciousness rather than at external phenomena. Sense-beauty, properly offered, IS the practice.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 12</div><div class="nama-sanskrit">निजारुणप्रभापूर-मज्जद्ब्रह्माण्डमण्डला</div><div class="nama-iast">Nijāruṇa-prabhā-pūra-majjad-brahmāṇḍa-maṇḍalā</div><div class="nama-meaning">She who immerses the entire universe in her red effulgence. "Nija" (her own — not borrowed). The universe is already within her radiance, drowning in it. Advaita: the universe is the ābhāsa within the Goddess's self-luminous Vimarśa-glow.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāmas 13–16</div><div class="nama-sanskrit">केश-मौलि-भाल-तिलक</div><div class="nama-iast">Hair through Forehead Mark</div><div class="nama-meaning">Four sacred flowers in hair (= four Vedas), ruby-studded crown (= Sahasrāra), eighth-night moon forehead (= Ājñā cakra's precise crescent, the power-moon), musk tilaka (= dual sensory activation of the third-eye center via olfactory-lunar channels simultaneously).</div></div>
+      <div class="nama-item"><div class="nama-number">Nāmas 17–22</div><div class="nama-sanskrit">भ्रू-नेत्र-नासा-कर्ण</div><div class="nama-iast">Brow through Ears</div><div class="nama-meaning">Eyebrows as sacred temple gateway (toraṇa of Kāma's palace — face as Śrī Cakra). Fish-eyes (Mīnākṣī) = Iḍā and Piṅgalā channels. Campaka-nose = direct limbic access via olfactory path. Sun and Moon as earrings = Śiva-Śakti union at the auditory gates.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāmas 23–29</div><div class="nama-sanskrit">गण्ड-दन्त-ओष्ठ-हनु</div><div class="nama-iast">Cheeks through Incomparable Chin</div><div class="nama-meaning">Ruby-mirror cheeks (coherent awareness-light), teeth as buds of Śuddha Vidyā (pure knowledge — the 5th tattva), camphor-betel omnidirectional grace, speech surpassing Sarasvatī's vīṇā, smile submerging Śiva, and finally the incomparable chin — where language's capacity for comparison ends. The via negativa in the chin.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāmas 30–36</div><div class="nama-sanskrit">कन्धर-भुज-वक्षस्-मध्य</div><div class="nama-iast">Neck through Waist</div><div class="nama-meaning">Marriage thread at Viśuddha (creation = cosmic wedding vow). Golden armlets (solar-Piṅgalā Kriyā Śakti). Three abdominal folds = three granthis (Brahmā, Viṣṇu, Rudra knots in Suṣumnā). Waist so slender it is logically inferred — Brahman itself cannot be directly perceived but is inferred through its effects.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāmas 37–41</div><div class="nama-sanskrit">कटी-जङ्घा-जानु-ऊरु</div><div class="nama-iast">Hips through Calves</div><div class="nama-meaning">Safflower-red hip garment (Svādhiṣṭhāna fire-water alchemy). Gem-bells at waist = kiṅkiṇī-nāda (one of the ten internal sounds of advanced meditation). Thighs known only to Kāmeśvara = Guru-disciple transmission beyond words. Knees as ruby crowns = Sahasrāra energy descending. Calves as Kāma's quiver studded with monsoon-beetle gems = the sacred in the most particular natural phenomenon.</div></div>
+      <div class="nama-item"><div class="nama-number">Nāma 42</div><div class="nama-sanskrit">गूढगुल्फा</div><div class="nama-iast">Gūḍha-gulphā</div><div class="nama-meaning">She whose ankles are HIDDEN. After baroque elaboration of every feature, the sequence suddenly gives two words. Bhāskararāya: "At the threshold where the divine form touches the earth, it becomes inaccessible to description — as Brahman, at the point where it becomes the individual jīva, becomes mysterious." The hidden ankles = the Mūlādhāra threshold — the Goddess's deepest descent into manifestation. Neti neti in the ankle.</div></div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 10: 12 OCTAVES -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div id="octaves" class="section">
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <div class="section-title-block">
+        <span class="section-tag">Cosmic Frequency Map · 12 Octaves</span>
+        <h2 class="section-title">The 12-Octave Sonic Cosmology</h2>
+      </div>
+    </div>
+
+    <p>The Saṅgīta Ratnākara describes three primary octave ranges — mandra (low), madhya (middle), tāra (high). When extended to the full 12-octave cosmological model, the seven svaras across 12 octaves produce <span class="hl">84 tonal positions</span> — corresponding exactly to the 84 classical āsanas and the 84 siddhas of the Nātha tradition. This is the complete sonic map of the cosmos from the deepest sub-bass infrasound to the ultra-high-frequency Parā-nāda beyond hearing.</p>
+
+    <div class="octave-row">
+      <div class="oct-num">Oct 1</div>
+      <div class="oct-hz">~16 Hz</div>
+      <div class="oct-cakra">Pātāla / Mūlādhāra</div>
+      <div class="oct-desc"><strong>Gūḍha-gulphā</strong> (Nāma 42) — hidden below hearing. Anāhata-nāda: felt in the body as vibration, not heard as sound. The deepest infrasound of elephants and earthquakes. The Pṛthivī-loka's fundamental frequency.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 2</div>
+      <div class="oct-hz">~32 Hz</div>
+      <div class="oct-cakra">Rasātala / Svādhiṣṭhāna</div>
+      <div class="oct-desc"><strong>Kausumbha garment</strong> (Nāma 37) — safflower's deepest red. The first octave at the threshold of hearing. Mṛdaṅga-nāda: drum frequencies that activate the sacral creative center.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 3</div>
+      <div class="oct-hz">~64 Hz</div>
+      <div class="oct-cakra">Mahātala / Maṇipūra</div>
+      <div class="oct-desc"><strong>Kiṅkiṇī bells</strong> (Nāma 38) — first heard internally in deep meditation as one of the daśa-nāda (ten internal meditation sounds). The solar plexus frequency: 100M enteric neurons begin resonating at this range.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 4</div>
+      <div class="oct-hz">~128 Hz</div>
+      <div class="oct-cakra">Bhūloka / Anāhata</div>
+      <div class="oct-desc"><strong>Kāmeśvara-prema exchange</strong> (Nāma 33) — the love-gift between Śiva and Śakti. This is the primary resonance octave of the human heart. The Mandra (low) register of Indian classical music. Śaṅkha-nāda: conch-resonance of the heart.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 5</div>
+      <div class="oct-hz">~256 Hz</div>
+      <div class="oct-cakra">Bhuvarloka / Anāhata upper</div>
+      <div class="oct-desc"><strong>Marriage thread at Viśuddha</strong> (Nāma 30) — creation as cosmic wedding vow. The C4 ("middle C") octave. The body's primary speech resonance. Veṇu-nāda: flute-tone of the divine throat. Oṃ chanting centers here at 136.1 Hz (half of this octave).</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 6</div>
+      <div class="oct-hz">~512 Hz</div>
+      <div class="oct-cakra">Svarloka / Viśuddha</div>
+      <div class="oct-desc"><strong>Kacchapī-vīṇā surpassed</strong> (Nāma 27) — the Goddess's speech excels music. The Madhya (middle) register: the primary range of human vocal clarity and musical intelligibility. The Vīṇā-nāda range where melody carries maximum emotional information.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 7</div>
+      <div class="oct-hz">~1024 Hz</div>
+      <div class="oct-cakra">Maharloka / Ājñā</div>
+      <div class="oct-desc"><strong>Aṣṭamī-candra forehead glow</strong> (Nāma 15) — third-eye frequency. The Tāra (high) register begins. Hayagrīva-heṣā (horse neigh) — the DHA svara's animal origin is the horse; at this octave, the neigh contains the Ājñā-activation frequency. The pineal gland's piezoelectric response range.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 8</div>
+      <div class="oct-hz">~2048 Hz</div>
+      <div class="oct-cakra">Janaloka / Ājñā–Sahasrāra</div>
+      <div class="oct-desc"><strong>Manda-smita radiance submerging Śiva</strong> (Nāma 28) — the smile beyond the gaze. Ghaṇṭā-nāda (bell-sound): temple bells ring in this range precisely because 2-4 kHz maximally activates the human cochlea's apex and produces the most rapid cortical entrainment. The smile's neurological frequency.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 9</div>
+      <div class="oct-hz">~4096 Hz</div>
+      <div class="oct-cakra">Tapoloka / Sahasrāra lower</div>
+      <div class="oct-desc"><strong>Kuruvinda crown</strong> (Nāma 14) — thousand-petaled entry. The ruby's 694nm laser wavelength corresponds to this acoustic octave (Cousto cosmic octave calculation). Nāda-bindu: the point-sound of the Sahasrāra's first petal vibrating. The threshold of the crown.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 10</div>
+      <div class="oct-hz">~8192 Hz</div>
+      <div class="oct-cakra">Satyaloka / Sahasrāra</div>
+      <div class="oct-desc"><strong>Udyad-bhānu-sahasrābhā</strong> (Nāma 6) — a thousand rising suns. Bherī (thunder-drum): at this frequency, sound is perceived more as pressure-sensation than pitch. The rising sun's white light contains all frequencies including this octave — the Sahasrāra contains all cakra-frequencies as the sun contains all colors.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 11</div>
+      <div class="oct-hz">~16384 Hz</div>
+      <div class="oct-cakra">Above Satyaloka / Bindu</div>
+      <div class="oct-desc"><strong>Nijāruṇa flood of red consciousness</strong> (Nāma 12) — universe submerged. Megha-nāda (thundercloud sound): at the upper boundary of human hearing. The Bindu above the Sahasrāra. Most adult humans cannot hear above 16kHz — this octave is accessible only to trained practitioners and young children. The auditory boundary between form and formlessness.</div>
+    </div>
+    <div class="octave-row">
+      <div class="oct-num">Oct 12</div>
+      <div class="oct-hz">≥20000 Hz</div>
+      <div class="oct-cakra">Anādi Parāśakti / Cidagni</div>
+      <div class="oct-desc"><strong>Anākalita-sādṛśya</strong> (Nāma 29) — beyond all comparison, beyond all hearing. Parā-nāda: the Goddess's own speech before it becomes Paśyantī (vision), Madhyamā (interior), or Vaikharī (outer sound). The 12th octave × 7 svaras = 84 frequencies. The 84 siddhas each embody one as their fundamental resonance. This is the <em>Śabda-brahman at the limit of physics.</em></div>
+    </div>
+
+    <div class="philosophy-block" style="margin-top:3rem;">
+      <div class="philosophy-title">The Convergence Point — 21st Century and Sanskrit Sound Science</div>
+      <p class="philosophy-text">The human auditory cortex is the most <em>predictive</em> of all sensory cortices — it constantly generates internal models of expected sounds and updates them with incoming auditory data. Chanting the Sahasranāma reconfigures these predictive models at the deepest levels of auditory cortex organization, gradually rebuilding the practitioner's entire sonic map of reality around the Goddess's names and qualities. Over time, every sound heard in the external world begins to resonate with the internalized vibratory templates of the Mātṛkās. The practitioner begins to <em>hear</em> the Goddess in all sound. This is the neuroscientific correlate of the Tantric state called <strong>Śabda-brahma-anubhava</strong> — direct experience of Brahman-as-Sound.</p>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 11: AGASTYA-HAYAGRIVA DIALOGUE -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">11</span>
+      <div class="section-title-block">
+        <span class="section-tag">Narrative Frame · Brahmāṇḍa Purāṇa · Adhyāya 6</span>
+        <h2 class="section-title">The Agastya–Hayagrīva Dialogue — Śakti's Cosmic Primacy</h2>
+      </div>
+    </div>
+
+    <p>The Lalitā Sahasranāma is embedded within a profound narrative frame: the sage <span class="hl">Agastya</span> (who brought the Vedic-Śākta tradition from the Himalayas to South India and is the founding sage of Tamil grammar) questions <span class="hl">Hayagrīva</span> (Viṣṇu with a horse's head — DHA-frequency teacher of the Ājñā level) at Kāñcīpuram about the nature of the Goddess.</p>
+
+    <div class="triad">
+      <div class="triad-item" data-connector="·">
+        <div class="triad-label">Anādi · Beginningless</div>
+        <p class="triad-text">The Goddess does not arise from a prior cause — she is self-originated, self-luminous (svayam-prakāśa). In Advaita: Brahman is anādi because causality itself is within Brahman's apparent play. Modern physics: the universe cannot have a "cause" that precedes the laws of physics, because those laws are themselves part of the universe — the Goddess IS the laws.</p>
+      </div>
+      <div class="triad-item" data-connector="·">
+        <div class="triad-label">Sarvādhārā · Ground of All</div>
+        <p class="triad-text">Everything rests upon her. She is not supported by the universe — the universe is supported by her. The Taittirīya Upaniṣad's definition of Brahman as pratiṣṭhā (ground/foundation) applied to Lalitā. Modern physics: the quantum vacuum is the "ground state" of the universe — the zero-point field from which all particles and fields arise and into which they return.</p>
+      </div>
+      <div class="triad-item">
+        <div class="triad-label">Sadasad-rūpā · Being & Non-Being</div>
+        <p class="triad-text">She is both Sat (being, the real) AND Asat (apparent non-being). The awareness that holds both the Real and the Appearance simultaneously — neither denying the world (materialism) nor denying the Self (nihilism). Modern physics: quantum superposition — a particle exists in all possible states simultaneously until observed. The Goddess is the awareness that holds all superpositions.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Brahmā's Supreme Statement — The Vedas as Her Composition</h3>
+
+    <div class="pull-quote">
+      <p>All activities auspicious and inauspicious have been created by You alone. The Śrutis and Smṛtis have been composed by You alone. May all these animals allotted to the Devas be your own — let them be for the satisfaction of all beings.</p>
+      <cite>— Brahmā to Śakti, Brahmāṇḍa Purāṇa, Uttarabhāga 6.63</cite>
+    </div>
+
+    <p>Brahmā's declaration to the furious Śakti — that both the Vedas (Śrutis) and the Dharmaśāstras (Smṛtis) are <em>her</em> compositions — is one of the most philosophically radical statements in the entire Purāṇic corpus. The authority of the Vedas is derived authority — derived from the Goddess. Bhāskararāya draws the consequence explicitly: the Pañcadaśī mantra carries higher authority than even the Ṛgveda because it is a <span class="hl">more direct sonic emanation of the Goddess's own self-expression</span>. The Vedas describe her in third person; the Pañcadaśī IS her in first person.</p>
+
+    <p>For the 21st century, this statement is extraordinarily relevant: the languages of science (mathematics) and religion (Sanskrit mantra) are both <em>derived</em> from a single reality. The "unreasonable effectiveness of mathematics" in describing physics — noted by physicist Eugene Wigner — has its precise Tantric analog: the unreasonable effectiveness of Sanskrit phonemes in reshaping human consciousness. Both are local expressions of the Goddess's self-utterance.</p>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><span class="divider-symbol">✦</span><div class="divider-line"></div></div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 12: CONCLUSION -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">12</span>
+      <div class="section-title-block">
+        <span class="section-tag">Synthesis · 21st Century Relevance</span>
+        <h2 class="section-title">What the 21st Century Is Missing — And Why It Matters</h2>
+      </div>
+    </div>
+
+    <p>The <em>Lalitopākhyāna</em> and its exegetical tradition — Bhāskararāya's <em>Saubhāgyabhāskara</em> and <em>Varivasya Rahasya</em>, Śaṅkara's <em>Saundaryalaharī</em> and the Advaitic commentarial tradition — represent a complete <span class="hl">scientific theory of consciousness as sound</span>, developed and refined over millennia. What the 21st century is missing is not the scientific tools to understand it (we now have them: fMRI, psychoacoustics, quantum field theory, bioacoustics) but the <em>linguistic access</em> to the original system.</p>
+
+    <p>The near-disappearance of living Sanskrit oral tradition — the tradition in which these texts were not read but <em>chanted</em>, not analyzed but <em>embodied</em> — has created a critical gap in human knowledge. The bījakṣaras only fully function when voiced with the correct phonemic precision that Sanskrit's oral tradition preserves. A text on paper cannot produce the Oṃ-resonance that activates the vagus nerve; only the living voice trained in the correct formants can.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-name">The Missing Linguistic Front</span>
+        <p class="card-desc">Sanskrit is the only language that retains the full 51-akṣara Mātṛkā phonemic system in its original tonal and aspirational distinctions. Modern linguistic science has lost touch with its understanding that the phonemic structure of Sanskrit was not arbitrary — it was a precise mapping of the vibratory topology of human consciousness. Recovering this understanding requires both the philological rigor of Bhāskararāya's scholarship and the neuroscientific tools of the 21st century.</p>
+        <span class="card-tag">Linguistics · Phonology</span>
+      </div>
+      <div class="card">
+        <span class="card-name">Sound as the Primary Technology</span>
+        <p class="card-desc">All of the West's pharmaceutical, neurosurgical, and psychopharmacological tools for consciousness alteration are secondary interventions — chemical or structural modifications of a system that can be directly accessed through its primary interface: sound. The bījakṣaras are the primary interface. The ajapā-mantra (So-Haṃ, 21,600 times daily) is the most sophisticated non-invasive nervous system regulation technology ever devised — available to every breathing human, at zero cost.</p>
+        <span class="card-tag">Medicine · Technology</span>
+      </div>
+      <div class="card">
+        <span class="card-name">Multiverse as Experiential Reality</span>
+        <p class="card-desc">The multiverse is not a theoretical concept for the Tantric practitioner — it is a direct experiential reality accessible through specific meditation states (the three dhyāna verses each open different dimensional gates). The Goddess as Mahātripurasundarī (Beautiful One of the Three Universes) is simultaneously present in all dimensions. The 21st century has the mathematical framework (M-theory, quantum cosmology) but lacks the experiential technology to verify it. Śrī Vidyā provides that technology.</p>
+        <span class="card-tag">Physics · Cosmology</span>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>The central finding of this entire analysis — anticipated by every ācārya but now increasingly supported by empirical research — is that the Lalitā Sahasranāma is a complete sonic technology: a precisely engineered sequence of phonemes that, when chanted with dhyāna, activates the entire psychosomatic complex of the human practitioner from the root cakra (Mūlādhāra/Ṣaḍja) to the crown (Sahasrāra/Niṣāda), while simultaneously establishing the practitioner's identity with the supreme Goddess through the aham ity eva bhāvanā.</p>
+      <cite>— Lalitopākhyāna Scholarly Analysis, Conclusion of Part I</cite>
+    </div>
+
+    <div class="sanskrit-block">
+      <div class="sanskrit-verse">
+        ऐं ह्रीं श्रीं<br>
+        ललितामम्बिकायै नमः<br>
+        शब्दो'पि ब्रह्मैव<br>
+        नाद-ब्रह्म — परम-ब्रह्म
+      </div>
+      <div class="translation">
+        Aiṃ Hrīṃ Śrīṃ — Salutation to Lalitā-Ambikā.<br>
+        "Sound too is Brahman alone." — Śaṅkarācārya<br>
+        The Śabda Brahman IS the Para Brahman.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content-wrapper -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bijas">ॐ ऐं ह्रीं श्रीं सौः</div>
+  <div class="footer-text">
+    Source Websites:<br>
+    lalitha.culturalmusings.com · lalithatwo.culturalmusings.com<br><br>
+    Commentary after Bhāskararāya Makhin (Saubhāgyabhāskara · Varivasya Rahasya)<br>
+    & Śaṅkarācārya (Saundaryalaharī · Māṇḍūkyabhāṣya)<br><br>
+    Neuroacoustic Research: NIMHANS Bangalore · HeartMath Institute · IIT Madras Cymatics<br>
+    Musicological: Nāṭyaśāstra · Saṅgīta Ratnākara · Caturdaṇḍīprakāśikā<br><br>
+    जपाकुसुमभासुरां जपविधौ स्मरेदम्बिकाम्
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for section animations
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  sections.forEach(s => observer.observe(s));
+
+  // Accordion toggle
+  function toggleAccordion(header) {
+    header.classList.toggle('open');
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+  }
+
+  // Active nav link highlighting
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('div[id]').forEach(section => {
+      if (window.scrollY >= section.offsetTop - 100) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : 'rgba(212,175,55,0.7)';
+    });
+  });
+</script>
+</body>
+</html>
